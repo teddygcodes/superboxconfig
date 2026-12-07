@@ -1,0 +1,32 @@
+{
+  "_schema": {
+    "doc": "Steps 2-3: 20\" wide boxes and fronts (BuyLog 10/2026, p.11-21). Boxes come with blank endwalls. Fronts are for NEMA 1 enclosures only.",
+    "front styles": "standard_flush | standard_surface | door_in_door (surface only) | hinged_to_box (surface only)",
+    "quarter_turn": "true = front with quarter-turn lock (codes ending in T)"
+  },
+  "_footnotes": {
+    "1": "Must be used with 225A ASU interiors due to short circuit ratings. Optional use on AQU or AEU interiors",
+    "2": "76.5\" fronts include quarter-turn lock, enabling applications with XT5 circuit breaker or ASU interiors due to short circuit ratings"
+  },
+  "boxes": [
+    {"height": 43.5, "nema1": "AB43B", "nema3r": "AB433", "page": "11-21"},
+    {"height": 49.5, "nema1": "AB49B", "nema3r": "AB493", "page": "11-21"},
+    {"height": 76.5, "nema1": "AB76B", "nema3r": "AB763", "page": "11-21"}
+  ],
+  "fronts": [
+    {"height": 43.5, "quarter_turn": false, "standard_flush": "AF43F",  "standard_surface": "AF43S",  "door_in_door": "AF43SP",  "hinged_to_box": "AF43SD",  "footnotes": [],  "page": "11-21"},
+    {"height": 49.5, "quarter_turn": false, "standard_flush": "AF49F",  "standard_surface": "AF49S",  "door_in_door": "AF49SP",  "hinged_to_box": "AF49SD",  "footnotes": [],  "page": "11-21"},
+    {"height": 49.5, "quarter_turn": true,  "standard_flush": "AF49FT", "standard_surface": "AF49ST", "door_in_door": "AF49SPT", "hinged_to_box": "AF49SDT", "footnotes": [1], "page": "11-21"},
+    {"height": 76.5, "quarter_turn": true,  "standard_flush": "AF76FT", "standard_surface": "AF76ST", "door_in_door": "AF76SPT", "hinged_to_box": "AF76SDT", "footnotes": [2], "page": "11-21"}
+  ],
+  "front_styles": {
+    "standard_flush":   "Standard front, flush mount",
+    "standard_surface": "Standard front, surface mount",
+    "door_in_door":     "Door-within-door front, surface mount",
+    "hinged_to_box":    "Front hinged to box, surface mount"
+  },
+  "_conflicts": [
+    "The p.11-21 text says standard fronts come with 'quarter-turn locks', yet non-quarter-turn codes (AF43F, AF49F, ...) are listed and footnote 2 says the 76.5\" fronts are the ones that include a quarter-turn lock. Tool: codes ending in T are quarter-turn; others are not.",
+    "Interior footnote 4 (p.11-20) says ASU interiors require a quarter-turn front, but fronts are offered for NEMA 1 only. Tool: NEMA 3R + ASU is allowed with a warning to confirm the 3R box door meets the quarter-turn requirement."
+  ]
+}

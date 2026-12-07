@@ -7,11 +7,11 @@ each function's docstring names the rule it enforces.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from typing import Any, Optional
 
 from .catalog import Catalog
-from .errors import CatalogError, FactoryAssemblyRequired
+from .errors import CatalogError, FactoryAssemblyRequired, InvalidConfiguration
 
 # --------------------------------------------------------------------------
 # Spec dataclasses (the parsed user request)
@@ -29,6 +29,7 @@ class Breaker:
     load_lug: Optional[str] = None
     phase: Optional[str] = None      # A|B|C|AB|AC|BC — for 1/2-pole TEY/FB/A2
     elec_accessory: bool = False    # XT5 +1X rule (#4)
+    coms: bool = False              # XT2/XT4 fitted with COMs: +1X (p.11-80 fn1/fn2)
     rated_100pct: bool = False      # → factory-assembled refuse
     orientation: str = "horizontal"  # main only: 'horizontal' | 'vertical'
     lug_pad_sets: int = 1           # MLO main only
@@ -59,6 +60,10 @@ class XItem:
     xspace: int
     frame: str
     side: str = "flexible"  # 'left' (forced) | 'flexible'
+    poles: Optional[int] = None
+    amps: Optional[int] = None
+    phase: Optional[str] = None
+    members: list = field(default_factory=list)  # XT1 group: the breakers on its rail
 
 
 # --------------------------------------------------------------------------
@@ -106,13 +111,44 @@ def resolve_breaker(item: Breaker, catalog: Catalog) -> dict:
     return matches[0]
 
 
+# rotation order used to spread "any phase" breakers evenly across the bus
+_PHASE_ORDER = ["A", "B", "C", "AB", "BC", "AC"]
+
+
+def split_any_phase(item: Breaker, catalog: Catalog) -> list[Breaker]:
+    """A 1/2-pole branch with no phase chosen ("any") is spread evenly over the
+    phases the catalog offers for it (e.g. 30 x TEY 1P -> 10 A, 10 B, 10 C).
+
+    Only applies when the matches differ by phase alone (exactly one part per
+    phase); anything still ambiguous is returned unchanged so resolve_breaker
+    reports it.
+    """
+    if item.phase:
+        return [item]
+    matches = catalog.find_breakers(
+        item.frame, item.poles, item.amps, item.int_rating,
+        item.trip_unit, item.load_lug, None,
+    )
+    phases = [m.get("phase") for m in matches]
+    if len(matches) < 2 or any(not p for p in phases) or len(set(phases)) != len(phases):
+        return [item]
+    phases.sort(key=lambda p: _PHASE_ORDER.index(p) if p in _PHASE_ORDER else 99)
+    n = len(phases)
+    out = []
+    for i, ph in enumerate(phases):
+        q = item.qty // n + (1 if i < item.qty % n else 0)
+        if q:
+            out.append(replace(item, phase=ph, qty=q))
+    return out
+
+
 def _bk_label(b: Breaker) -> str:
     r = b.int_rating if b.int_rating is not None else "?"
     return f"{b.frame} {b.poles}P {b.amps}A {r}"
 
 
 # --------------------------------------------------------------------------
-# Accessories (Step 2, pp.11-61/62)
+# Accessories (Step 2, pp.11-78/79)
 # --------------------------------------------------------------------------
 
 # accessory kinds that are electrical (trigger XT5 +1X, rule #4)
@@ -172,14 +208,27 @@ def resolve_panel_accessory(acc: dict, catalog: Catalog) -> dict:
     if not matches:
         raise CatalogError(f"no {kind} accessory matching {keys} in accessories.json")
     if len(matches) > 1:
+        # frame-specific records (e.g. SRT1BB "XT1 blank only") win when that
+        # frame is asked for; otherwise the frame-agnostic record (SR01BB) wins.
+        def _has_frame(r: dict) -> bool:
+            return "frame" in r or "frames" in r
+        pref = [m for m in matches if _has_frame(m)] if frame else [m for m in matches if not _has_frame(m)]
+        if len(pref) == 1:
+            matches = pref
+    if len(matches) > 1:
         raise CatalogError(
             f"ambiguous {kind}: specify {key_names}. Candidates: {[m['code'] for m in matches]}"
         )
     rec = matches[0]
+    x_space = int(rec.get("x_space", 0))
+    # SPD: 9X with MCB disconnect (p.11-79 fn1; p.11-80 6X + fn4 3X). Default to
+    # the larger figure; 6X only when the spec explicitly says no MCB disconnect.
+    if kind == "spd" and acc.get("mcb_disconnect") is False and "x_space_without_mcb_disconnect" in rec:
+        x_space = int(rec["x_space_without_mcb_disconnect"])
     return {
         "kind": kind,
         "code": rec["code"],
-        "x_space": int(rec.get("x_space", 0)),
+        "x_space": x_space,
         "page": rec.get("page", ""),
         "record": rec,
     }
@@ -193,7 +242,7 @@ def resolve_panel_accessory(acc: dict, catalog: Catalog) -> dict:
 def group_xt1(n: int, catalog: Catalog, rail_family: str | None = None) -> dict:
     """Bin N XT1 breakers into groups of 5/2/1 to MINIMIZE total X-space.
 
-    Rule (p.11-62/63): X-space is non-linear — 1×XT1=3X, 2×XT1=5X, 5×XT1=11X.
+    Rule (p.11-80): X-space is non-linear — 1×XT1=3X, 2×XT1=5X, 5×XT1=11X.
     Because the 5-group is the most space-efficient (2.2X/breaker) and the
     2-group (2.5X) beats singles (3X), greedily filling [5, 2, 1] is optimal.
     e.g. 7 → [5, 2] (16X), NOT [5, 1, 1] (17X).
@@ -226,15 +275,19 @@ def group_xt1(n: int, catalog: Catalog, rail_family: str | None = None) -> dict:
 # --------------------------------------------------------------------------
 
 
-def frame_xspace(frame: str, poles: int, catalog: Catalog, has_elec_accessory: bool = False) -> int:
+def frame_xspace(frame: str, poles: int, catalog: Catalog, has_elec_accessory: bool = False,
+                 has_coms: bool = False) -> int:
     """X-space for ONE non-XT1 breaker.
 
     Enforces rule #4: an XT5 carrying electrical accessories needs +1X
-    (p.11-62 footnote). XT1 is never sized here — it is grouped via group_xt1.
+    (p.11-78 fn2, p.11-80 fn3), and an XT2 or XT4 with COMs needs +1X
+    (p.11-80 fn1/fn2). XT1 is never sized here — it is grouped via group_xt1.
     """
     base = catalog.frame_xspace(frame, poles)
     if frame.upper() == "XT5" and has_elec_accessory:
         base += catalog.xt5_accessory_extra
+    if has_coms:
+        base += catalog.coms_extra(frame)  # XT2/XT4 only; 0 for other frames
     return base
 
 
@@ -246,7 +299,7 @@ def frame_xspace(frame: str, poles: int, catalog: Catalog, has_elec_accessory: b
 def main_xspace(spec: Spec, catalog: Catalog) -> int:
     """X-space consumed by the main, charged against the published box capacity.
 
-    The Step 4 left/right X-space columns (p.11-64) are the panel's USABLE
+    The Step 4 left/right X-space columns (p.11-81) are the panel's USABLE
     capacity as-published, so:
 
     - MLO: 0. The main lugs are already netted out of the published MLO value
@@ -260,7 +313,7 @@ def main_xspace(spec: Spec, catalog: Catalog) -> int:
     if spec.main is None:
         raise CatalogError("MCB main_type requires a main_breaker spec")
     has_elec = spec.main.elec_accessory or _breaker_has_electrical(spec.main)
-    return frame_xspace(spec.main.frame, spec.main.poles, catalog, has_elec)
+    return frame_xspace(spec.main.frame, spec.main.poles, catalog, has_elec, spec.main.coms)
 
 
 # --------------------------------------------------------------------------
@@ -282,27 +335,37 @@ def partition_loadout(spec: Spec, catalog: Catalog, left_only: set[str]) -> dict
     mx = main_xspace(spec, catalog)
     if mx:
         main_lbl = "Main lugs" if spec.main_type == "MLO" else f"Main breaker {_bk_label(spec.main)}"
-        left_items.append(XItem(label=main_lbl, xspace=mx, frame=(spec.main.frame if spec.main else "MLO"), side="left"))
+        left_items.append(XItem(label=main_lbl, xspace=mx, frame=(spec.main.frame if spec.main else "MLO"), side="left",
+                                poles=(spec.main.poles if spec.main else None),
+                                amps=(spec.main.amps if spec.main else None)))
 
     # --- branches ---
     xt1_total = 0
+    xt1_members: list[dict] = []
     for b in spec.branches:
         if b.frame.upper() == "XT1":
             xt1_total += b.qty
+            xt1_members += [{"amps": b.amps, "poles": b.poles}] * b.qty
             continue
         has_elec = b.elec_accessory or _breaker_has_electrical(b)
-        fx = frame_xspace(b.frame, b.poles, catalog, has_elec)
+        fx = frame_xspace(b.frame, b.poles, catalog, has_elec, b.coms)
         forced = b.frame.upper() in left_only
         for _ in range(b.qty):
             item = XItem(label=_bk_label(b), xspace=fx, frame=b.frame.upper(),
-                         side="left" if forced else "flexible")
+                         side="left" if forced else "flexible",
+                         poles=b.poles, amps=b.amps, phase=b.phase)
             (left_items if forced else flex_items).append(item)
 
     # --- XT1 groups (flexible) ---
     xt1_grouping = group_xt1(xt1_total, catalog) if xt1_total else {"count": 0, "groups": [], "total_xspace": 0, "rails": []}
     gx = catalog.xt1_group_xspace
+    xt1_members.sort(key=lambda m: -m["amps"])
+    pos = 0
     for g in xt1_grouping["groups"]:
-        flex_items.append(XItem(label=f"XT1 group×{g}", xspace=gx[g], frame="XT1", side="flexible"))
+        mem = xt1_members[pos:pos + g]
+        pos += g
+        flex_items.append(XItem(label=f"XT1 group×{g}", xspace=gx[g], frame="XT1", side="flexible",
+                                poles=3, members=mem))
 
     # --- panel-level accessories (flexible): spd/rgm40/blank/relt ---
     for acc in spec.accessories:
@@ -313,6 +376,7 @@ def partition_loadout(spec: Spec, catalog: Catalog, left_only: set[str]) -> dict
             flex_items.append(XItem(label=resolved["code"], xspace=ax,
                                     frame=acc["kind"].upper(), side="flexible"))
 
+    flex_items = _interleave_phases(flex_items)
     left_sum = sum(i.xspace for i in left_items)
     flex_sum = sum(i.xspace for i in flex_items)
     return {
@@ -323,6 +387,22 @@ def partition_loadout(spec: Spec, catalog: Catalog, left_only: set[str]) -> dict
         "total": left_sum + flex_sum,
         "xt1_grouping": xt1_grouping,
     }
+
+
+def _interleave_phases(items: list[XItem]) -> list[XItem]:
+    """Round-robin same-rating breakers by phase (A, B, C, A, ...) so a side
+    that takes the first N of them gets a phase mix, not all of one phase."""
+    groups: dict = {}
+    for it in items:
+        groups.setdefault((it.frame, it.label), {}).setdefault(it.phase, []).append(it)
+    out: list[XItem] = []
+    for by_ph in groups.values():
+        order = sorted(by_ph, key=lambda p: _PHASE_ORDER.index(p) if p in _PHASE_ORDER else 99)
+        while any(by_ph[p] for p in order):
+            for p in order:
+                if by_ph[p]:
+                    out.append(by_ph[p].pop(0))
+    return out
 
 
 # --------------------------------------------------------------------------
@@ -388,7 +468,35 @@ def pack_two_sided(left_items: list[XItem], flex_items: list[XItem], sku: dict) 
             "cap_left": cap_left, "cap_right": cap_right,
         }
 
-    chosen = _subset_reachable(flex_sizes, lo, hi)
+    # Balance the sides: aim the left total at half the load (as close as the
+    # indivisible items allow), within the feasible window [lo, hi].
+    target = min(max((left_forced + flex_total + 1) // 2 - left_forced, lo), hi)
+
+    def nearest(sizes: list[int], lo_: int, hi_: int, t: int) -> Optional[set[int]]:
+        if lo_ > hi_:
+            return None
+        t = min(max(t, lo_), hi_)
+        for d in range(0, max(t - lo_, hi_ - t) + 1):
+            for a, b_ in ((t - d, t - d), (t + d, t + d)):
+                if lo_ <= a <= hi_:
+                    got = _subset_reachable(sizes, a, b_)
+                    if got is not None:
+                        return got
+        return None
+
+    # Prefer XT1 groups on the LEFT (their SuperBox rail family BF is the
+    # offset-left rail, p.11-82): try placing the XT1 groups left first.
+    xt1_idx = [i for i, it in enumerate(flex_items) if it.frame == "XT1"]
+    chosen = None
+    if xt1_idx:
+        xt1_sum = sum(flex_sizes[i] for i in xt1_idx)
+        others = [i for i in range(len(flex_items)) if i not in xt1_idx]
+        sub = nearest([flex_sizes[i] for i in others], max(0, lo - xt1_sum), hi - xt1_sum,
+                      target - xt1_sum) if xt1_sum <= hi else None
+        if sub is not None:
+            chosen = set(xt1_idx) | {others[j] for j in sub}
+    if chosen is None:
+        chosen = nearest(flex_sizes, lo, hi, target)
     if chosen is None:
         return {
             "fits": False,
@@ -399,7 +507,8 @@ def pack_two_sided(left_items: list[XItem], flex_items: list[XItem], sku: dict) 
 
     flex_left = sum(flex_sizes[i] for i in chosen)
     flex_right = flex_total - flex_left
-    as_dict = lambda it: {"label": it.label, "frame": it.frame, "xspace": it.xspace, "side": it.side}
+    as_dict = lambda it: {"label": it.label, "frame": it.frame, "xspace": it.xspace, "side": it.side,
+                          "poles": it.poles, "amps": it.amps, "phase": it.phase, "members": it.members}
     left_assigned = [as_dict(i) for i in left_items] + [as_dict(flex_items[i]) for i in sorted(chosen)]
     right_assigned = [as_dict(flex_items[i]) for i in range(len(flex_items)) if i not in chosen]
     return {
@@ -446,6 +555,21 @@ def select_superbox(spec: Spec, catalog: Catalog) -> dict:
             f"no merchandised SuperBox for {spec.panel_amps}A / {spec.main_type} / {spec.enclosure}",
         )
 
+    # XT frames with no printed wire-bend row for a box's enclosure (p.11-81,
+    # e.g. XT6/XT7 in the 40" offset 600 A boxes) cannot go in that box.
+    used = {b.frame.upper() for b in spec.branches}
+    if spec.main is not None and spec.main_type != "MLO":
+        used.add(spec.main.frame.upper())
+    unlisted_by_sku = {s["sku"]: catalog.wire_bend_unlisted(s["offset_class"], used) for s in candidates}
+    if all(unlisted_by_sku.values()):
+        sku0 = candidates[0]
+        raise FactoryAssemblyRequired(
+            f"{', '.join(sorted(unlisted_by_sku[sku0['sku']]))} has no wire-bend space listed for the "
+            f"{sku0['offset_class'].replace('_', ' ')} enclosure ({sku0['sku']}, BuyLog p.11-81) — "
+            f"select a larger panel ampacity",
+        )
+    candidates = [s for s in candidates if not unlisted_by_sku[s["sku"]]]
+
     fitting = []
     attempts = []
     # smallest box first (by amps then left capacity) so options list is ordered
@@ -481,6 +605,76 @@ def select_superbox(spec: Spec, catalog: Catalog) -> dict:
 # --------------------------------------------------------------------------
 
 
+def _touch_or_above(trip_unit: Optional[str]) -> bool:
+    """Ekip Touch or above: Ekip Touch / Touch Measuring / Hi-Touch (nomenclature p.11-82)."""
+    return bool(trip_unit) and "touch" in str(trip_unit).lower()
+
+
+def _touch_lsig_or_above(trip_unit: Optional[str]) -> bool:
+    return _touch_or_above(trip_unit) and "lsig" in str(trip_unit).lower()
+
+
+def check_footnote_rules(spec: Spec, resolved_main: Optional[dict],
+                         resolved_branches: list, catalog: Catalog) -> None:
+    """Enforce printed BuyLog compatibility footnotes (raise InvalidConfiguration).
+
+    - GF-on-main SuperBox (RNSB12G9645A/R): "Compatible with XT7 Ekip Touch
+      LSIG or higher" (p.11-81 fn4) -> the main must be such a breaker.
+    - RELT kit / wire connector: "Requires XT7 equipped with Ekip Touch or
+      above trip unit" (p.11-78 fn4) -> the panel must hold such an XT7.
+    """
+    for sku in _candidate_skus(spec, catalog):
+        req = sku.get("main_requires")
+        if not req:
+            continue
+        ok = (resolved_main is not None
+              and resolved_main["frame"].upper() == req["frame"].upper()
+              and _touch_lsig_or_above(resolved_main.get("trip_unit")))
+        if not ok:
+            got = (f"{resolved_main['frame']} {resolved_main.get('trip_unit') or ''}".strip()
+                   if resolved_main else "no main breaker")
+            raise InvalidConfiguration(
+                f"{sku['sku']} (ground fault on main) is compatible only with an "
+                f"{req['frame']} {req['trip_unit_min']} or higher main breaker "
+                f"(BuyLog p.11-81 fn4); selected main: {got}",
+            )
+
+    if any(str(a.get("kind")).lower() == "relt" for a in spec.accessories):
+        rows = [row for _, row in resolved_branches]
+        if resolved_main is not None:
+            rows.append(resolved_main)
+        if not any(r["frame"].upper() == "XT7" and _touch_or_above(r.get("trip_unit")) for r in rows):
+            raise InvalidConfiguration(
+                "RELT requires an XT7 equipped with an Ekip Touch or above trip unit "
+                "(BuyLog p.11-78 fn4); no such XT7 is in this panel",
+            )
+
+
+def _catalog_warnings(spec: Spec, resolved_main: Optional[dict],
+                      resolved_branches: list, catalog: Catalog) -> list[str]:
+    """Visible warnings for known BuyLog print conflicts the result depends on."""
+    out: list[str] = []
+    rows = [row for _, row in resolved_branches] + ([resolved_main] if resolved_main else [])
+    seen: set[str] = set()
+    for r in rows:
+        w = r.get("warning")
+        if w and r["ordering_code"] not in seen:
+            seen.add(r["ordering_code"])
+            out.append("WARNING: " + w)
+    for acc in spec.accessories:
+        if str(acc.get("kind")).lower() == "spd":
+            if acc.get("mcb_disconnect") is False:
+                out.append("WARNING: SPD charged 6X (no MCB disconnect, BuyLog p.11-80 table). "
+                           "With an MCB disconnect it needs 9X (p.11-79 fn1 / p.11-80 fn4); "
+                           "confirm with ABB whether the RGPPSP code includes the disconnect.")
+            else:
+                out.append("WARNING: SPD charged 9X = 6X + 3X for the MCB disconnect (BuyLog "
+                           "p.11-79 fn1 / p.11-80 fn4). The BuyLog does not say whether the "
+                           "RGPPSP code includes the MCB disconnect; confirm with ABB.")
+            break
+    return out
+
+
 @dataclass
 class BomLine:
     item: str
@@ -498,6 +692,8 @@ def assemble_bom(spec: Spec, catalog: Catalog) -> dict:
     Ambiguous (fits >1 box) is returned as 'ambiguous' with the option list.
     """
     flags: list[str] = []
+    # "any phase" 1/2-pole branches are spread evenly over the available phases
+    spec = replace(spec, branches=[x for b in spec.branches for x in split_any_phase(b, catalog)])
     try:
         # resolve all breakers first (surfaces refuse cases early)
         resolved_branches = []
@@ -508,7 +704,17 @@ def assemble_bom(spec: Spec, catalog: Catalog) -> dict:
         if spec.main is not None:
             resolved_main = resolve_breaker(spec.main, catalog)
 
+        check_footnote_rules(spec, resolved_main, resolved_branches, catalog)
+        flags.extend(_catalog_warnings(spec, resolved_main, resolved_branches, catalog))
         selection = select_superbox(spec, catalog)
+    except InvalidConfiguration as e:
+        return {
+            "status": "error",
+            "bom": [],
+            "validation": {"flags": [str(e)]},
+            "reason": e.reason,
+            "detail": e.detail,
+        }
     except FactoryAssemblyRequired as e:
         return {
             "status": "refused",
@@ -524,7 +730,7 @@ def assemble_bom(spec: Spec, catalog: Catalog) -> dict:
             "status": "ambiguous",
             "bom": [],
             "validation": {
-                "flags": [f"Loadout fits multiple SuperBox sizes: {opts} — select one."],
+                "flags": [f"Loadout fits multiple SuperBox sizes: {opts} — select one."] + flags,
                 "options": opts,
             },
             "reason": "ambiguous: multiple SuperBox sizes fit",
@@ -538,6 +744,15 @@ def assemble_bom(spec: Spec, catalog: Catalog) -> dict:
 
     # XT1 grouping with rails resolved for the chosen box's orientation family
     xt1 = group_xt1(part["xt1_grouping"]["count"], catalog, rail_family=family)
+    right_xt1 = [it for it in packed.get("right_assigned", []) if it["frame"] == "XT1"]
+    if right_xt1:
+        br = catalog._xspace["xt1_rails"].get("BR_reference_only", {})
+        alt = ", ".join(br.get(lbl["label"].split("×")[-1], "?") for lbl in right_xt1)
+        flags.append(
+            f"WARNING: {len(right_xt1)} XT1 group(s) placed on the RIGHT side. Rails are ordered as "
+            f"{family} per the SuperBox pages (p.11-78/11-80), but the nomenclature rail table "
+            f"(p.11-82) lists BR for offset-right ({alt}); confirm with ABB."
+        )
 
     # ---- BOM lines ----
     bom: list[BomLine] = []
@@ -581,7 +796,7 @@ def assemble_bom(spec: Spec, catalog: Catalog) -> dict:
         bom.append(BomLine(
             item="XT1 mounting rail", qty=qty, part_number=rail,
             description="XT1 mounting rail (not included in SuperBox)",
-            page="11-61",
+            page="11-78",
         ))
 
     # breaker-mounted accessories (aux / shunt / UVR / padlock / service-entrance barrier)
@@ -671,10 +886,45 @@ def assemble_bom(spec: Spec, catalog: Catalog) -> dict:
         "sku": sku["sku"], "amps": sku["amps"], "main_type": sku["main_type"],
         "enclosure": sku["enclosure"], "dims_in": sku["dims_in"],
         "cap_left": packed["cap_left"], "cap_right": packed["cap_right"],
-        "left": packed.get("left_assigned", []),
-        "right": packed.get("right_assigned", []),
+        "left": _drawing_order(packed.get("left_assigned", [])),
+        "right": _drawing_order(packed.get("right_assigned", [])),
     }
     return {"status": "ok", "bom": bom, "validation": validation}
+
+
+_DRAW_RANK = {"XT7": 0, "XT6": 1, "XT5": 2, "XT4": 3, "XT2": 4, "XT1": 5,
+              "FB": 6, "TEY": 7, "A2": 8}
+
+
+def _drawing_order(items: list[dict]) -> list[dict]:
+    """Top-to-bottom order for the drawing: main first, then frames largest to
+    smallest as in the p.11-81 configuration figure (XT7 ... XT1, FB, TEY, A2),
+    larger amps first within a frame, then panel accessories. Phase-specific
+    1/2-pole breakers of the same rating rotate A, B, C down the side."""
+    mains = [i for i in items if i["label"].startswith("Main")]
+    rest = [i for i in items if not i["label"].startswith("Main")]
+
+    def key(i: dict):
+        return (_DRAW_RANK.get(i["frame"], 50), -(i.get("poles") or 0), -(i.get("amps") or 0), i["label"])
+
+    rest.sort(key=key)
+    out: list[dict] = []
+    k = 0
+    while k < len(rest):                      # rotate phases within each identical run
+        j = k
+        while j < len(rest) and key(rest[j]) == key(rest[k]):
+            j += 1
+        run = rest[k:j]
+        by_ph: dict = {}
+        for i in run:
+            by_ph.setdefault(i.get("phase"), []).append(i)
+        order = sorted(by_ph, key=lambda p: _PHASE_ORDER.index(p) if p in _PHASE_ORDER else 99)
+        while any(by_ph[p] for p in order):
+            for p in order:
+                if by_ph[p]:
+                    out.append(by_ph[p].pop(0))
+        k = j
+    return mains + out
 
 
 # --------------------------------------------------------------------------
@@ -694,6 +944,7 @@ def breaker_from_dict(d: dict) -> Breaker:
         load_lug=d.get("load_lug"),
         phase=d.get("phase"),
         elec_accessory=bool(d.get("elec_accessory", False)),
+        coms=bool(d.get("coms", False)),
         rated_100pct=bool(d.get("rated_100pct", False)),
         orientation=d.get("orientation", "horizontal"),
         lug_pad_sets=int(d.get("lug_pad_sets", 1)),

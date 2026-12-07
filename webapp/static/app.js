@@ -66,10 +66,26 @@ function optionsFor(field, sel, order = FIELDS) {
 // preferred frame ordering so the auto-default frame is the expected power frame
 // (e.g. 250A -> XT4 before the 2-pole A2)
 const FRAME_RANK = { XT1: 1, XT2: 2, XT4: 3, XT5: 4, XT6: 5, XT7: 6, TEY: 7, FB: 8, A2: 9 };
-function resolvedCode(sel) {
+// "any phase" 1/2-pole breakers are split evenly over the phases offered
+// (mirror of engine.split_any_phase): 30 x TEY 1P -> 10 A, 10 B, 10 C
+const PHASE_ORDER = ["A", "B", "C", "AB", "BC", "AC"];
+function phaseSplit(m, qty) {
+  const ph = m.map(r => r.phase);
+  if (m.length < 2 || ph.some(p => !p) || new Set(ph).size !== ph.length) return null;
+  const rows = [...m].sort((a, b) => PHASE_ORDER.indexOf(a.phase) - PHASE_ORDER.indexOf(b.phase));
+  const n = rows.length;
+  return rows.map((r, i) => ({ row: r, qty: Math.floor(qty / n) + (i < qty % n ? 1 : 0) }))
+             .filter(x => x.qty > 0);
+}
+function resolvedCode(sel, qty) {
   const m = matchBreakers(sel);
   if (m.length === 1) return { code: m[0].ordering_code, ok: true };
   if (m.length === 0) return { code: "no match", ok: false };
+  if (qty && !sel.phase) {
+    const sp = phaseSplit(m, qty);
+    if (sp) return { code: "split " + sp.map(x => `${x.qty}×${x.row.phase}`).join(" / "), ok: true,
+                     title: sp.map(x => `${x.qty} × ${x.row.ordering_code}`).join("\n") };
+  }
   return { code: `choose (${m.length})`, ok: false };
 }
 
@@ -205,7 +221,7 @@ function feederRowEl(row) {
   const tdQty = document.createElement("td");
   const qty = document.createElement("input");
   qty.type = "number"; qty.min = 1; qty.value = row.qty; qty.style.width = "56px";
-  qty.addEventListener("input", () => { row.qty = Math.max(1, parseInt(qty.value || "1")); recompute(); });
+  qty.addEventListener("input", () => { row.qty = Math.max(1, parseInt(qty.value || "1")); paintRow(); recompute(); });
   tdQty.appendChild(qty); tr.appendChild(tdQty);
 
   // cascade selects (amps-first, like the main)
@@ -251,8 +267,9 @@ function feederRowEl(row) {
       fillSelect(selByField[f], vals, row.sel[f], ph);
       if (f === "phase") selByField[f].parentElement.style.opacity = vals.length ? "1" : "0.35";
     }
-    const r = resolvedCode(row.sel);
+    const r = resolvedCode(row.sel, row.qty);
     pill.textContent = (row.sel.amps ? r.code : "—");
+    pill.title = r.title || "";
     pill.classList.toggle("bad", !!row.sel.amps && !r.ok);
   }
 
@@ -591,41 +608,73 @@ function legend(lay) {
 const isMainItem = (it) => /^Main/i.test(it.label);
 
 function drawLayoutSVG(lay) {
-  const unit = 16, colW = 130, gap = 28;
-  const LM = 46, RM = 14, TM = 28, BM = 40;        // margins for dim lines + titles
+  // Two-sided interior, as in the BuyLog p.11-81 figure: vertical bus in the
+  // middle, breakers plugged onto it from each side (big frames at the top,
+  // small 1P/2P at the bottom). One row = 1 X-space.
+  const unit = 18, colW = 150, busW = 18, gap = 10;
+  const LM = 64, RM = 14, TM = 50, BM = 40;
   const maxCap = Math.max(lay.cap_left, lay.cap_right, 1);
-  const innerH = maxCap * unit, innerW = colW * 2 + gap;
+  const innerH = maxCap * unit, innerW = colW * 2 + gap * 2 + busW;
   const W = LM + innerW + RM, H = TM + innerH + BM;
-  const x0L = LM, x0R = LM + colW + gap, yTop = TM, yBot = TM + innerH;
+  const x0L = LM, xBus = LM + colW + gap, x0R = xBus + busW + gap, yTop = TM, yBot = TM + innerH;
+  const isMlo = lay.main_type === "MLO";
 
-  // a panel side: feeders stacked from the top, main at the bottom, spacer between
-  const side = (feeders, mainItem, cap, x0, title) => {
+  // breaker width by frame (wide frames fill the side, small ones are shorter)
+  const widthFor = (it) => {
+    if (/^(XT5|XT6|XT7)$/.test(it.frame) || isMainItem(it)) return colW;
+    if (/^(XT1|XT2|XT4)$/.test(it.frame)) return colW * 0.8;
+    if (/^(TEY|FB|A2)$/.test(it.frame)) return colW * 0.66;
+    return colW;                                     // accessories (SPD, meter, RELT…)
+  };
+  const lines = (it) => {
+    if (isMainItem(it)) return ["MAIN " + it.frame + (it.amps ? " " + it.amps + "A" : "")];
+    if (it.frame === "XT1" && it.members && it.members.length)
+      return it.members.map(m => `XT1 ${m.poles}P ${m.amps}A`);
+    if (it.amps) return [`${it.frame} ${it.poles}P ${it.amps}A` + (it.phase ? ` · Ø${it.phase}` : "")];
+    return [it.label];
+  };
+
+  const side = (items, cap, x0, title, left) => {
     let s = `<text x="${x0 + colW / 2}" y="${TM - 8}" text-anchor="middle" font-size="11" font-weight="700">${title}</text>`;
     s += `<rect x="${x0}" y="${yTop}" width="${colW}" height="${cap * unit}" fill="#fcfcfc" stroke="#c7ccd0"/>`;
-    for (let i = 0; i < cap; i++) {                 // position guides + numbers
+    for (let i = 0; i < cap; i++) {
       const y = yTop + i * unit;
       if (i) s += `<line x1="${x0}" y1="${y}" x2="${x0 + colW}" y2="${y}" stroke="#eef1f3"/>`;
-      s += `<text x="${x0 - 6}" y="${y + 11}" text-anchor="end" font-size="8" fill="#9aa3aa">${i + 1}</text>`;
+      const nx = left ? x0 - 5 : x0 + colW + 5;
+      s += `<text x="${nx}" y="${y + 12}" text-anchor="${left ? "end" : "start"}" font-size="8" fill="#9aa3aa">${i + 1}</text>`;
     }
-    const block = (it, y, h, main) => {
-      const col = FRAME_COLOR[it.frame] || FRAME_COLOR.default;
-      return `<rect x="${x0 + 2}" y="${y + 1}" width="${colW - 4}" height="${h - 2}" rx="2"
-                fill="${col}" opacity="${main ? 1 : 0.9}" stroke="${main ? '#111' : 'none'}" stroke-width="${main ? 1.5 : 0}"/>
-              <text x="${x0 + colW / 2}" y="${y + h / 2 + 4}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${shortLabel(it)}</text>`;
-    };
     let used = 0;
-    for (const it of feeders) { s += block(it, yTop + used * unit, it.xspace * unit, false); used += it.xspace; }
-    const mainX = mainItem ? mainItem.xspace : 0;
-    if (mainItem) s += block(mainItem, yBot - mainX * unit, mainX * unit, true);
-    const spacerX = cap - used - mainX;
+    for (const it of items) {
+      const y = yTop + used * unit, h = it.xspace * unit, w = widthFor(it);
+      const bx = left ? x0 + colW - w : x0;          // butt against the bus
+      const col = FRAME_COLOR[it.frame] || FRAME_COLOR.default, main = isMainItem(it);
+      s += `<rect x="${bx + 1}" y="${y + 1}" width="${w - 2}" height="${h - 2}" rx="2" fill="${col}"
+              stroke="${main ? "#111" : "#fff"}" stroke-width="${main ? 1.5 : 0.5}"><title>${it.label}${it.phase ? " phase " + it.phase : ""} · ${it.xspace}X</title></rect>`;
+      const ls = lines(it), lh = 11;
+      const fs = ls.length > 1 ? 9 : 10;
+      const y0 = y + h / 2 - (ls.length - 1) * lh / 2 + 3.5;
+      ls.forEach((t, k) => s += `<text x="${bx + w / 2}" y="${y0 + k * lh}" text-anchor="middle" font-size="${fs}" fill="#fff" font-weight="700">${t}</text>`);
+      if (it.xspace > 1 && ls.length === 1)
+        s += `<text x="${left ? bx + 4 : bx + w - 4}" y="${y + h - 4}" text-anchor="${left ? "start" : "end"}" font-size="7" fill="#fff" opacity=".85">${it.xspace}X</text>`;
+      used += it.xspace;
+    }
+    const spacerX = cap - used;
     if (spacerX > 0) {
       const y = yTop + used * unit, h = spacerX * unit;
-      s += `<text x="${x0 + colW / 2}" y="${y + h / 2 + 4}" text-anchor="middle" font-size="9" fill="#aab0b5">${spacerX}X spacer</text>`;
+      s += `<rect x="${x0 + 2}" y="${y + 2}" width="${colW - 4}" height="${h - 4}" fill="none" stroke="#d5dade" stroke-dasharray="4 3"/>`;
+      s += `<text x="${x0 + colW / 2}" y="${y + h / 2 + 4}" text-anchor="middle" font-size="9" fill="#9aa3aa">${spacerX}X space</text>`;
     }
     return s;
   };
 
-  // dimension line helpers (with arrow markers)
+  // bus (the red bar in the BuyLog figure) + main lugs on top for an MLO panel
+  let bus = `<rect x="${xBus}" y="${yTop - (isMlo ? 22 : 0)}" width="${busW}" height="${innerH + (isMlo ? 22 : 0)}" fill="#d42a20"/>
+    <text x="${xBus + busW / 2 + 3}" y="${yBot - 8}" text-anchor="start" font-size="8" fill="#fff" font-weight="700"
+      transform="rotate(-90 ${xBus + busW / 2 + 3} ${yBot - 8})">BUS ${lay.amps} A</text>`;
+  if (isMlo)
+    bus += `<rect x="${xBus - 34}" y="${yTop - 40}" width="${busW + 68}" height="18" rx="2" fill="#888" stroke="#111"/>
+      <text x="${xBus + busW / 2}" y="${yTop - 27}" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">MAIN LUGS</text>`;
+
   const vdim = (x, label) =>
     `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yBot}" stroke="#555" marker-start="url(#a)" marker-end="url(#a)"/>
      <text x="${x - 5}" y="${(yTop + yBot) / 2}" text-anchor="middle" font-size="9" fill="#555" transform="rotate(-90 ${x - 5} ${(yTop + yBot) / 2})">${label}</text>`;
@@ -633,15 +682,13 @@ function drawLayoutSVG(lay) {
     `<line x1="${x0L}" y1="${y}" x2="${x0R + colW}" y2="${y}" stroke="#555" marker-start="url(#a)" marker-end="url(#a)"/>
      <text x="${(x0L + x0R + colW) / 2}" y="${y - 4}" text-anchor="middle" font-size="9" fill="#555">${label}</text>`;
 
-  const leftFeeders = lay.left.filter(it => !isMainItem(it));
-  const mainItem = lay.left.find(isMainItem) || null;
-
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" xmlns="http://www.w3.org/2000/svg">
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
     <defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
       <path d="M0,4 L8,1 L8,7 Z" fill="#555"/></marker></defs>
-    ${side(leftFeeders, mainItem, lay.cap_left, x0L, "LEFT (wide)")}
-    ${side(lay.right, null, lay.cap_right, x0R, "RIGHT")}
-    ${vdim(LM - 26, lay.dims_in[0] + '" H')}
+    ${side(lay.left, lay.cap_left, x0L, "LEFT (wide)", true)}
+    ${side(lay.right, lay.cap_right, x0R, "RIGHT", false)}
+    ${bus}
+    ${vdim(LM - 40, lay.dims_in[0] + '" H')}
     ${hdim(yBot + 22, lay.dims_in[1] + '" W · ' + (lay.amps === 600 ? '40' : '45') + '" offset')}
   </svg>`;
 }

@@ -1,0 +1,49 @@
+{
+  "_schema": {
+    "doc": "Steps 6-7: main / feed-thru lug kits and accessories (BuyLog 10/2026, p.11-24), plus the ground items Step 1 refers to (p.11-13)."
+  },
+  "main_lug_kits": [
+    {"amps": 225, "size": "standard",  "wire_range": "Standard: 6-350 kcmil",                    "code": "MLA1",  "neutral_200": "NKA",  "page": "11-24"},
+    {"amps": 225, "size": "oversized", "wire_range": "Oversized: 1-600 kcmil or (2) 1/0-250 kcmil", "code": "MLA2",  "neutral_200": "NKA",  "page": "11-24"},
+    {"amps": 400, "size": "standard",  "wire_range": "Standard: 2-600 kcmil or (2) 1/0-250 kcmil",  "code": "MLA41", "neutral_200": "NK4A", "page": "11-24"},
+    {"amps": 400, "size": "oversized", "wire_range": "Oversized: 3/0-800 kcmil",                 "code": "MLA62", "neutral_200": "NK4A", "page": "11-24"},
+    {"amps": 600, "size": "standard",  "wire_range": "Standard: (2) 2/0-500 kcmil",              "code": "MLA61", "neutral_200": null,   "page": "11-24"},
+    {"amps": 600, "size": "oversized", "wire_range": "Oversized: 3/0-800 kcmil",                 "code": "MLA62", "neutral_200": null,   "page": "11-24"}
+  ],
+  "neutral_200_feedthru": {
+    "_doc": "MAIN LUG KITS footnote 1 (on NK4A): For 200% neutral feed-thru, order NKA4FT, (GO-101P). Wire range (2) 2/0-600 kcmil or (4) 4-250 kcmil.",
+    "amps": 400, "code": "NKA4FT", "wire_range": "(2) 2/0-600 kcmil or (4) 4-250 kcmil", "page": "11-24"
+  },
+  "service_entrance_kits": {
+    "_doc": "Service entrance kit includes a bonding strap with hardware and a service entrance label (footnote 2).",
+    "rows": [
+      {"amps": 225, "code": "BNDKT",  "page": "11-24"},
+      {"amps": 400, "code": "BNDKT6", "page": "11-24"},
+      {"amps": 600, "code": "BNDKT6", "page": "11-24"}
+    ]
+  },
+  "lug_cover_kits": {
+    "_doc": "MAIN BREAKER SERVICE ENTRANCE LUG COVER KIT (p.11-24; same table on p.11-14).",
+    "rows": [
+      {"breaker": "A2",  "label": "Formula A2", "poles": 2, "code": "A2P2SB1", "page": "11-24"},
+      {"breaker": "A2",  "label": "Formula A2", "poles": 3, "code": "A2P3SB1", "page": "11-24"},
+      {"breaker": "XT1", "label": "Tmax XT1",   "poles": 3, "code": "XT1P3SB1", "page": "11-24"},
+      {"breaker": "XT4", "label": "Tmax XT4",   "poles": 3, "code": "XT4P3SB1", "page": "11-24"},
+      {"breaker": "XT5", "label": "Tmax XT5",   "poles": 3, "code": "XT5P3SB1", "page": "11-24"}
+    ]
+  },
+  "grounds": {
+    "_doc": "EQUIPMENT GROUNDS (p.11-13), referenced by Step 1 (p.11-20).",
+    "TGL2":  {"desc": "Ground bar, standard, bonded to box (each 12 branch positions)", "page": "11-13"},
+    "EGS12": {"desc": "Isolated ground bar, standard, insulated (each 12 branch positions)", "page": "11-13"},
+    "TGL20": {"desc": "Main lug for above terminal kits (TGL2/TGC2/EGS12/EGC12)", "page": "11-13"}
+  },
+  "_conflicts": [
+    "MLA62 is printed as the oversized kit for both 400 A and 600 A. Transcribed as printed.",
+    "The '200% Neutral ordering code' column is one merged cell per amp rating (no row rule inside it): NKA covers both 225 A rows, NK4A both 400 A rows, '-' both 600 A rows. The tool refuses 200% neutral at 600 A.",
+    "A 225 A 200% neutral feed-thru kit is not listed (NKA4FT is the 400 A one). The tool warns and lists no feed-thru neutral kit at 225 A.",
+    "NK4A footnote 1 ('For 200% neutral feed-thru, order NKA4FT') does not say whether NKA4FT replaces NK4A or is ordered in addition. Its wire range '(2) 2/0-600 kcmil or (4) 4-250 kcmil' suggests it carries both incoming and feed-thru terminals, so the tool lists NKA4FT INSTEAD of NK4A on a 400 A feed-thru panel, with a warning.",
+    "Main lug kits: ASU interiors come with main/feed-thru lugs factory installed (p.11-20 footnote 4), so the tool adds MLA kits only for AQU/AEU interiors.",
+    "No lug cover kit is printed for THQB/THHQB or TEY/TEYF main breakers."
+  ]
+}

@@ -117,6 +117,11 @@ class Catalog:
     def xt5_accessory_extra(self) -> int:
         return int(self._xspace["xt5_accessory_extra"])
 
+    def coms_extra(self, frame: str) -> int:
+        """Extra X-space for a breaker fitted with COMs (XT2/XT4: +1X, p.11-80 fn1/fn2)."""
+        table = self._xspace.get("coms_extra") or {}
+        return int(table.get(frame.upper(), 0))
+
     def accessory_xspace(self, name: str) -> int:
         table = _strip_meta(self._xspace["accessory_xspace"])
         if name.upper() not in {k.upper() for k in table}:
@@ -200,7 +205,20 @@ class Catalog:
         wb = self._superbox["wire_bend"].get(offset_class)
         if not wb:
             raise CatalogError(f"unknown offset_class {offset_class!r} in superbox.json wire_bend")
+        # p.11-81 text: "restrict XT5-XT7 mounting to the left side" (all boxes)
+        text_rule = {f.upper() for f in self._superbox.get("left_only_frames_text", [])}
         frames = wb.get("frames")
         if frames is None:  # legacy explicit list, if a data file predates the table
-            return {f.upper() for f in wb.get("left_only", [])}
-        return {name.upper() for name, v in frames.items() if v.get("right_in") is None}
+            return {f.upper() for f in wb.get("left_only", [])} | text_rule
+        return {name.upper() for name, v in frames.items() if v.get("right_in") is None} | text_rule
+
+    def wire_bend_unlisted(self, offset_class: str, frames: set[str]) -> set[str]:
+        """XT frames with no row in this enclosure's wire-bend table (p.11-81).
+
+        TEY/FB/A2 rows are keyed per pole count (TEY1, FB2, ...), so only
+        XT frames are checked. An unlisted XT frame has no printed wire-bend
+        space for that enclosure and must not be placed in it.
+        """
+        wb = self._superbox["wire_bend"].get(offset_class) or {}
+        listed = {k.upper() for k in (wb.get("frames") or {})}
+        return {f for f in (x.upper() for x in frames) if f.startswith("XT") and f not in listed}

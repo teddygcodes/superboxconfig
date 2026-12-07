@@ -1,0 +1,2776 @@
+{
+ "_schema": {
+  "doc": "Step 8: bolt-on branch circuit breakers (BuyLog 10/2026, p.11-25). THQB/THHQB only with RQ panels (AQU interiors); TEY/TEYF only with RE (AEU); TEYD/TEYH/TEYL only with RS (ASU). One row per printed cell; '-' cells are absent.",
+  "fields": {
+   "panel": "RQ|RE|RS",
+   "series": "breaker series",
+   "kaic": "table kAIC heading",
+   "poles": "1|2|3",
+   "amps": "Amp rating",
+   "code": "Ordering code (footnote marks stripped)",
+   "footnotes": "RQ footnote numbers printed on the code"
+  }
+ },
+ "_footnotes": {
+  "1": "For ground fault, add 'GFT2' suffix to breaker SKU",
+  "2": "For AFCI, add 'AF2' suffix to breaker SKU",
+  "3": "For AFCI/GFCI, add 'DX' suffix to breaker SKU THQB1115 & THHQB1115",
+  "4": "For AFCI/GFCI, add 'DF' suffix to breaker SKU",
+  "5": "For equipment ground fault, add 'GFEP2' suffix to breaker SKU"
+ },
+ "suffix_options": {
+  "1": {
+   "suffix": "GFT2",
+   "label": "Ground fault (GFT2)"
+  },
+  "2": {
+   "suffix": "AF2",
+   "label": "AFCI (AF2)"
+  },
+  "3": {
+   "suffix": "DX",
+   "label": "AFCI/GFCI (DX)"
+  },
+  "4": {
+   "suffix": "DF",
+   "label": "AFCI/GFCI (DF)"
+  },
+  "5": {
+   "suffix": "GFEP2",
+   "label": "Equipment ground fault (GFEP2)"
+  }
+ },
+ "panel_of_family": {
+  "AQU1": "RQ",
+  "AQU3": "RQ",
+  "AEU3": "RE",
+  "ASU3": "RS"
+ },
+ "_conflicts": [
+  "THQB1130 (10 kAIC 1-pole 30 A) has no footnote mark, while THHQB1130 has 1,5. Transcribed as printed (no suffix options on THQB1130).",
+  "THHQB2125 carries footnote 5 only, while THQB2125 carries 1. Transcribed as printed.",
+  "Suffix codes are formed by appending the suffix to the SKU exactly as the footnotes say (e.g. THQB1120 + AF2 = THQB1120AF2); the combined codes are not printed in the BuyLog, so the tool marks them as built from a footnote rule."
+ ],
+ "breakers": [
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 1,
+   "amps": 15,
+   "code": "THQB1115",
+   "footnotes": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 15,
+   "code": "THQB2115",
+   "footnotes": [
+    1,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 15,
+   "code": "THQB32015",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 1,
+   "amps": 20,
+   "code": "THQB1120",
+   "footnotes": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 20,
+   "code": "THQB2120",
+   "footnotes": [
+    1,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 20,
+   "code": "THQB32020",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 1,
+   "amps": 25,
+   "code": "THQB1125",
+   "footnotes": [
+    1
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 25,
+   "code": "THQB2125",
+   "footnotes": [
+    1
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 25,
+   "code": "THQB32025",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 1,
+   "amps": 30,
+   "code": "THQB1130",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 30,
+   "code": "THQB2130",
+   "footnotes": [
+    1,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 30,
+   "code": "THQB32030",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 1,
+   "amps": 35,
+   "code": "THQB1135",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 35,
+   "code": "THQB2135",
+   "footnotes": [
+    1
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 35,
+   "code": "THQB32035",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 1,
+   "amps": 40,
+   "code": "THQB1140",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 40,
+   "code": "THQB2140",
+   "footnotes": [
+    1,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 40,
+   "code": "THQB32040",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 1,
+   "amps": 45,
+   "code": "THQB1145",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 45,
+   "code": "THQB2145",
+   "footnotes": [
+    1
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 45,
+   "code": "THQB32045",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 1,
+   "amps": 50,
+   "code": "THQB1150",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 50,
+   "code": "THQB2150",
+   "footnotes": [
+    1
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 50,
+   "code": "THQB32050",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 1,
+   "amps": 60,
+   "code": "THQB1160",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 60,
+   "code": "THQB2160",
+   "footnotes": [
+    1
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 60,
+   "code": "THQB32060",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 1,
+   "amps": 70,
+   "code": "THQB1170",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 70,
+   "code": "THQB2170",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 70,
+   "code": "THQB32070",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 80,
+   "code": "THQB2180",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 80,
+   "code": "THQB32080",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 90,
+   "code": "THQB2190",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 90,
+   "code": "THQB32090",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 2,
+   "amps": 100,
+   "code": "THQB21100",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THQB",
+   "kaic": 10,
+   "poles": 3,
+   "amps": 100,
+   "code": "THQB32100",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 1,
+   "amps": 15,
+   "code": "THHQB1115",
+   "footnotes": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 15,
+   "code": "THHQB2115",
+   "footnotes": [
+    1,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 15,
+   "code": "THHQB32015",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 1,
+   "amps": 20,
+   "code": "THHQB1120",
+   "footnotes": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 20,
+   "code": "THHQB2120",
+   "footnotes": [
+    1,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 20,
+   "code": "THHQB32020",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 1,
+   "amps": 25,
+   "code": "THHQB1125",
+   "footnotes": [
+    1
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 25,
+   "code": "THHQB2125",
+   "footnotes": [
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 25,
+   "code": "THHQB32025",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 1,
+   "amps": 30,
+   "code": "THHQB1130",
+   "footnotes": [
+    1,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 30,
+   "code": "THHQB2130",
+   "footnotes": [
+    1,
+    5
+   ],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 30,
+   "code": "THHQB32030",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 1,
+   "amps": 35,
+   "code": "THHQB1135",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 35,
+   "code": "THHQB2135",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 35,
+   "code": "THHQB32035",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 1,
+   "amps": 40,
+   "code": "THHQB1140",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 40,
+   "code": "THHQB2140",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 40,
+   "code": "THHQB32040",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 1,
+   "amps": 45,
+   "code": "THHQB1145",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 45,
+   "code": "THHQB2145",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 45,
+   "code": "THHQB32045",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 1,
+   "amps": 50,
+   "code": "THHQB1150",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 50,
+   "code": "THHQB2150",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 50,
+   "code": "THHQB32050",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 1,
+   "amps": 60,
+   "code": "THHQB1160",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 60,
+   "code": "THHQB2160",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 60,
+   "code": "THHQB32060",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 1,
+   "amps": 70,
+   "code": "THHQB1170",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 70,
+   "code": "THHQB2170",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 70,
+   "code": "THHQB32070",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 80,
+   "code": "THHQB2180",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 80,
+   "code": "THHQB32080",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 90,
+   "code": "THHQB2190",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 90,
+   "code": "THHQB32090",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 2,
+   "amps": 100,
+   "code": "THHQB21100",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RQ",
+   "series": "THHQB",
+   "kaic": 22,
+   "poles": 3,
+   "amps": 100,
+   "code": "THHQB32100",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 15,
+   "code": "TEY115",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 15,
+   "code": "TEY215",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 15,
+   "code": "TEY315",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 20,
+   "code": "TEY120",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 20,
+   "code": "TEY220",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 20,
+   "code": "TEY320",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 25,
+   "code": "TEY125",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 25,
+   "code": "TEY225",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 25,
+   "code": "TEY325",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 30,
+   "code": "TEY130",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 30,
+   "code": "TEY230",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 30,
+   "code": "TEY330",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 35,
+   "code": "TEY135",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 35,
+   "code": "TEY235",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 35,
+   "code": "TEY335",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 40,
+   "code": "TEY140",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 40,
+   "code": "TEY240",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 40,
+   "code": "TEY340",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 45,
+   "code": "TEY145",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 45,
+   "code": "TEY245",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 45,
+   "code": "TEY345",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 50,
+   "code": "TEY150",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 50,
+   "code": "TEY250",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 50,
+   "code": "TEY350",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 60,
+   "code": "TEY160",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 60,
+   "code": "TEY260",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 60,
+   "code": "TEY360",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 70,
+   "code": "TEY170",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 70,
+   "code": "TEY270",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 70,
+   "code": "TEY370",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 80,
+   "code": "TEY180",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 80,
+   "code": "TEY280",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 80,
+   "code": "TEY380",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 90,
+   "code": "TEY190",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 90,
+   "code": "TEY290",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 90,
+   "code": "TEY390",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 1,
+   "amps": 100,
+   "code": "TEY1100",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 2,
+   "amps": 100,
+   "code": "TEY2100",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEY",
+   "kaic": 14,
+   "poles": 3,
+   "amps": 100,
+   "code": "TEY3100",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 1,
+   "amps": 15,
+   "code": "TEYF115",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 15,
+   "code": "TEYF215",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 15,
+   "code": "TEYF315",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 1,
+   "amps": 20,
+   "code": "TEYF120",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 20,
+   "code": "TEYF220",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 20,
+   "code": "TEYF320",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 1,
+   "amps": 25,
+   "code": "TEYF125",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 25,
+   "code": "TEYF225",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 25,
+   "code": "TEYF325",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 1,
+   "amps": 30,
+   "code": "TEYF130",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 30,
+   "code": "TEYF230",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 30,
+   "code": "TEYF330",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 1,
+   "amps": 35,
+   "code": "TEYF135",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 35,
+   "code": "TEYF235",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 35,
+   "code": "TEYF335",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 1,
+   "amps": 40,
+   "code": "TEYF140",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 40,
+   "code": "TEYF240",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 40,
+   "code": "TEYF340",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 1,
+   "amps": 45,
+   "code": "TEYF145",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 45,
+   "code": "TEYF245",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 45,
+   "code": "TEYF345",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 1,
+   "amps": 50,
+   "code": "TEYF150",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 50,
+   "code": "TEYF250",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 50,
+   "code": "TEYF350",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 1,
+   "amps": 60,
+   "code": "TEYF160",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 60,
+   "code": "TEYF260",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 60,
+   "code": "TEYF360",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 70,
+   "code": "TEYF270",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 70,
+   "code": "TEYF370",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 80,
+   "code": "TEYF280",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 80,
+   "code": "TEYF380",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 90,
+   "code": "TEYF290",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 90,
+   "code": "TEYF390",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 2,
+   "amps": 100,
+   "code": "TEYF2100",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RE",
+   "series": "TEYF",
+   "kaic": 18,
+   "poles": 3,
+   "amps": 100,
+   "code": "TEYF3100",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 1,
+   "amps": 15,
+   "code": "TEYD1015B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 15,
+   "code": "TEYD2015B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 15,
+   "code": "TEYD3015B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 1,
+   "amps": 20,
+   "code": "TEYD1020B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 20,
+   "code": "TEYD2020B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 20,
+   "code": "TEYD3020B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 1,
+   "amps": 25,
+   "code": "TEYD1025B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 25,
+   "code": "TEYD2025B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 25,
+   "code": "TEYD3025B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 1,
+   "amps": 30,
+   "code": "TEYD1030B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 30,
+   "code": "TEYD2030B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 30,
+   "code": "TEYD3030B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 1,
+   "amps": 35,
+   "code": "TEYD1035B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 35,
+   "code": "TEYD2035B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 35,
+   "code": "TEYD3035B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 1,
+   "amps": 40,
+   "code": "TEYD1040B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 40,
+   "code": "TEYD2040B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 40,
+   "code": "TEYD3040B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 1,
+   "amps": 45,
+   "code": "TEYD1045B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 45,
+   "code": "TEYD2045B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 45,
+   "code": "TEYD3045B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 1,
+   "amps": 50,
+   "code": "TEYD1050B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 50,
+   "code": "TEYD2050B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 50,
+   "code": "TEYD3050B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 1,
+   "amps": 60,
+   "code": "TEYD1060B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 60,
+   "code": "TEYD2060B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 60,
+   "code": "TEYD3060B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 1,
+   "amps": 70,
+   "code": "TEYD1070B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 70,
+   "code": "TEYD2070B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 70,
+   "code": "TEYD3070B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 80,
+   "code": "TEYD2080B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 80,
+   "code": "TEYD3080B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 90,
+   "code": "TEYD2090B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 90,
+   "code": "TEYD3090B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 100,
+   "code": "TEYD2100B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 100,
+   "code": "TEYD3100B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 110,
+   "code": "TEYD2110B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 110,
+   "code": "TEYD3110B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 2,
+   "amps": 125,
+   "code": "TEYD2125B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYD",
+   "kaic": 25,
+   "poles": 3,
+   "amps": 125,
+   "code": "TEYD3125B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 1,
+   "amps": 15,
+   "code": "TEYH1015B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 15,
+   "code": "TEYH2015B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 15,
+   "code": "TEYH3015B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 1,
+   "amps": 20,
+   "code": "TEYH1020B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 20,
+   "code": "TEYH2020B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 20,
+   "code": "TEYH3020B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 1,
+   "amps": 25,
+   "code": "TEYH1025B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 25,
+   "code": "TEYH2025B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 25,
+   "code": "TEYH3025B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 1,
+   "amps": 30,
+   "code": "TEYH1030B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 30,
+   "code": "TEYH2030B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 30,
+   "code": "TEYH3030B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 1,
+   "amps": 35,
+   "code": "TEYH1035B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 35,
+   "code": "TEYH2035B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 35,
+   "code": "TEYH3035B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 1,
+   "amps": 40,
+   "code": "TEYH1040B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 40,
+   "code": "TEYH2040B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 40,
+   "code": "TEYH3040B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 1,
+   "amps": 45,
+   "code": "TEYH1045B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 45,
+   "code": "TEYH2045B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 45,
+   "code": "TEYH3045B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 1,
+   "amps": 50,
+   "code": "TEYH1050B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 50,
+   "code": "TEYH2050B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 50,
+   "code": "TEYH3050B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 1,
+   "amps": 60,
+   "code": "TEYH1060B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 60,
+   "code": "TEYH2060B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 60,
+   "code": "TEYH3060B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 1,
+   "amps": 70,
+   "code": "TEYH1070B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 70,
+   "code": "TEYH2070B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 70,
+   "code": "TEYH3070B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 80,
+   "code": "TEYH2080B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 80,
+   "code": "TEYH3080B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 90,
+   "code": "TEYH2090B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 90,
+   "code": "TEYH3090B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 100,
+   "code": "TEYH2100B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 100,
+   "code": "TEYH3100B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 110,
+   "code": "TEYH2110B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 110,
+   "code": "TEYH3110B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 2,
+   "amps": 125,
+   "code": "TEYH2125B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYH",
+   "kaic": 35,
+   "poles": 3,
+   "amps": 125,
+   "code": "TEYH3125B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 1,
+   "amps": 15,
+   "code": "TEYL1015B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 15,
+   "code": "TEYL2015B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 15,
+   "code": "TEYL3015B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 1,
+   "amps": 20,
+   "code": "TEYL1020B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 20,
+   "code": "TEYL2020B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 20,
+   "code": "TEYL3020B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 1,
+   "amps": 25,
+   "code": "TEYL1025B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 25,
+   "code": "TEYL2025B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 25,
+   "code": "TEYL3025B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 1,
+   "amps": 30,
+   "code": "TEYL1030B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 30,
+   "code": "TEYL2030B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 30,
+   "code": "TEYL3030B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 1,
+   "amps": 35,
+   "code": "TEYL1035B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 35,
+   "code": "TEYL2035B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 35,
+   "code": "TEYL3035B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 1,
+   "amps": 40,
+   "code": "TEYL1040B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 40,
+   "code": "TEYL2040B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 40,
+   "code": "TEYL3040B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 1,
+   "amps": 45,
+   "code": "TEYL1045B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 45,
+   "code": "TEYL2045B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 45,
+   "code": "TEYL3045B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 1,
+   "amps": 50,
+   "code": "TEYL1050B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 50,
+   "code": "TEYL2050B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 50,
+   "code": "TEYL3050B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 1,
+   "amps": 60,
+   "code": "TEYL1060B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 60,
+   "code": "TEYL2060B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 60,
+   "code": "TEYL3060B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 1,
+   "amps": 70,
+   "code": "TEYL1070B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 70,
+   "code": "TEYL2070B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 70,
+   "code": "TEYL3070B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 80,
+   "code": "TEYL2080B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 80,
+   "code": "TEYL3080B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 90,
+   "code": "TEYL2090B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 90,
+   "code": "TEYL3090B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 100,
+   "code": "TEYL2100B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 100,
+   "code": "TEYL3100B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 110,
+   "code": "TEYL2110B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 110,
+   "code": "TEYL3110B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 2,
+   "amps": 125,
+   "code": "TEYL2125B",
+   "footnotes": [],
+   "page": "11-25"
+  },
+  {
+   "panel": "RS",
+   "series": "TEYL",
+   "kaic": 65,
+   "poles": 3,
+   "amps": 125,
+   "code": "TEYL3125B",
+   "footnotes": [],
+   "page": "11-25"
+  }
+ ]
+}

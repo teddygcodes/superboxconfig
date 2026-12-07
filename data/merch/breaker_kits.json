@@ -1,0 +1,80 @@
+{
+  "_schema": {
+    "doc": "Step 4: main and sub-feed breaker kits (BuyLog 10/2026, p.11-22). Breaker not included (footnote 1). 2- and 3-pole kits can be main or sub-feed; 4- and 6-pole kits are sub-feed only.",
+    "fields": {
+      "role": "main|subfeed (which table the row is printed in)",
+      "family": "AQU1|AQU3|AEU3|ASU3",
+      "bus_amps": "Bus rating column",
+      "breaker_type": "Breaker type column, normalized: THQB (=THQB/THHQB) | TEY (=TEY, TEYF) | XT1 | XT4 | XT5 | A2",
+      "amperage": "Amperage column as printed",
+      "kit_poles": "# Poles column",
+      "breakers_per_kit": "breakers the kit holds (4-pole = 2x 2-pole, 6-pole = 2x 3-pole)",
+      "breaker_poles": "poles of each breaker in the kit",
+      "max_breaker_amps": "largest breaker trip allowed per breaker (from Amperage and footnotes 2-3)",
+      "footnotes": "footnote numbers printed on the ordering code"
+    }
+  },
+  "_footnotes": {
+    "1": "Breaker not included",
+    "2": "Total kit ampacity limited to 400 A individual breaker limited to 225 A",
+    "3": "XT4 breaker ampacity limited to 225 A",
+    "4": "XT4 breaker ampacity limited to 225 A",
+    "5": "Can only be used with ASU Main breaker interiors"
+  },
+  "kits": [
+    {"role": "main", "family": "AQU1", "bus_amps": 225, "breaker_type": "THQB", "amperage": "100", "kit_poles": 2, "code": "MB612",  "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 100, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AQU1", "bus_amps": 225, "breaker_type": "XT1",  "amperage": "125", "kit_poles": 2, "code": "MBC12",  "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 125, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AQU1", "bus_amps": 225, "breaker_type": "A2",   "amperage": "225", "kit_poles": 2, "code": "MBA12",  "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AQU1", "bus_amps": 225, "breaker_type": "XT4",  "amperage": "225", "kit_poles": 2, "code": "MBB12",  "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AQU1", "bus_amps": 400, "breaker_type": "XT5",  "amperage": "400", "kit_poles": 2, "code": "MBM324", "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 400, "footnotes": [1], "page": "11-22"},
+
+    {"role": "main", "family": "AQU3", "bus_amps": 225, "breaker_type": "THQB", "amperage": "100", "kit_poles": 3, "code": "MB613",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 100, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AQU3", "bus_amps": 225, "breaker_type": "XT1",  "amperage": "125", "kit_poles": 3, "code": "MBC33",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 125, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AQU3", "bus_amps": 225, "breaker_type": "A2",   "amperage": "225", "kit_poles": 3, "code": "MBA13",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AQU3", "bus_amps": 225, "breaker_type": "XT4",  "amperage": "225", "kit_poles": 3, "code": "MBB33",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AQU3", "bus_amps": 400, "breaker_type": "XT5",  "amperage": "400", "kit_poles": 3, "code": "MBM334", "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 400, "footnotes": [1], "page": "11-22"},
+
+    {"role": "main", "family": "AEU3", "bus_amps": 225, "breaker_type": "TEY",  "amperage": "100", "kit_poles": 3, "code": "MB423",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 100, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AEU3", "bus_amps": 225, "breaker_type": "XT1",  "amperage": "125", "kit_poles": 3, "code": "MBC33",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 125, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AEU3", "bus_amps": 225, "breaker_type": "XT4",  "amperage": "225", "kit_poles": 3, "code": "MBB33",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "AEU3", "bus_amps": 400, "breaker_type": "XT5",  "amperage": "400", "kit_poles": 3, "code": "MBM334", "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 400, "footnotes": [1], "page": "11-22"},
+
+    {"role": "main", "family": "ASU3", "bus_amps": 225, "breaker_type": "XT1",  "amperage": "125", "kit_poles": 3, "code": "MBC33",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 125, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "ASU3", "bus_amps": 225, "breaker_type": "XT4",  "amperage": "225", "kit_poles": 3, "code": "MBB33",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "ASU3", "bus_amps": 400, "breaker_type": "XT5",  "amperage": "400", "kit_poles": 3, "code": "MBM334", "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 400, "footnotes": [1], "page": "11-22"},
+    {"role": "main", "family": "ASU3", "bus_amps": 600, "breaker_type": "XT5",  "amperage": "600", "kit_poles": 3, "code": "MBM336", "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 600, "footnotes": [1, 4], "page": "11-22"},
+
+    {"role": "subfeed", "family": "AQU1", "bus_amps": 225, "breaker_type": "THQB", "amperage": "100",          "kit_poles": 2, "code": "MB612",  "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 100, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU1", "bus_amps": 225, "breaker_type": "THQB", "amperage": "200 (2x 100)", "kit_poles": 4, "code": "MB614",  "breakers_per_kit": 2, "breaker_poles": 2, "max_breaker_amps": 100, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU1", "bus_amps": 225, "breaker_type": "XT1",  "amperage": "125",          "kit_poles": 2, "code": "MBC12",  "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 125, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU1", "bus_amps": 225, "breaker_type": "A2",   "amperage": "225",          "kit_poles": 2, "code": "MBA12",  "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU1", "bus_amps": 225, "breaker_type": "XT4",  "amperage": "225",          "kit_poles": 2, "code": "MBB12",  "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU1", "bus_amps": 400, "breaker_type": "XT5",  "amperage": "400",          "kit_poles": 2, "code": "MBM324", "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 400, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU1", "bus_amps": 600, "breaker_type": "XT5",  "amperage": "400",          "kit_poles": 2, "code": "MBM324", "breakers_per_kit": 1, "breaker_poles": 2, "max_breaker_amps": 400, "footnotes": [1], "page": "11-22"},
+
+    {"role": "subfeed", "family": "AQU3", "bus_amps": 225, "breaker_type": "XT1",  "amperage": "125", "kit_poles": 3, "code": "MBC33",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 125, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU3", "bus_amps": 225, "breaker_type": "A2",   "amperage": "225", "kit_poles": 3, "code": "MBA13",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU3", "bus_amps": 225, "breaker_type": "XT4",  "amperage": "225", "kit_poles": 3, "code": "MBB33",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU3", "bus_amps": 400, "breaker_type": "XT5",  "amperage": "400", "kit_poles": 3, "code": "MBM334", "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 400, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU3", "bus_amps": 400, "breaker_type": "A2",   "amperage": "400", "kit_poles": 6, "code": "MBA16",  "breakers_per_kit": 2, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1, 2], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU3", "bus_amps": 400, "breaker_type": "XT4",  "amperage": "400", "kit_poles": 6, "code": "MBB36",  "breakers_per_kit": 2, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1, 2], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU3", "bus_amps": 600, "breaker_type": "XT5",  "amperage": "400", "kit_poles": 3, "code": "MBM334", "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 400, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AQU3", "bus_amps": 600, "breaker_type": "XT4",  "amperage": "450", "kit_poles": 6, "code": "MBB36",  "breakers_per_kit": 2, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1, 3], "page": "11-22"},
+
+    {"role": "subfeed", "family": "AEU3", "bus_amps": 225, "breaker_type": "XT1",  "amperage": "125", "kit_poles": 3, "code": "MBC33",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 125, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AEU3", "bus_amps": 225, "breaker_type": "XT4",  "amperage": "225", "kit_poles": 3, "code": "MBB33",  "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AEU3", "bus_amps": 400, "breaker_type": "XT5",  "amperage": "400", "kit_poles": 3, "code": "MBM334", "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 400, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AEU3", "bus_amps": 400, "breaker_type": "XT4",  "amperage": "400", "kit_poles": 6, "code": "MBB36",  "breakers_per_kit": 2, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1, 2], "page": "11-22"},
+    {"role": "subfeed", "family": "AEU3", "bus_amps": 600, "breaker_type": "XT5",  "amperage": "400", "kit_poles": 3, "code": "MBM334", "breakers_per_kit": 1, "breaker_poles": 3, "max_breaker_amps": 400, "footnotes": [1], "page": "11-22"},
+    {"role": "subfeed", "family": "AEU3", "bus_amps": 600, "breaker_type": "XT4",  "amperage": "450", "kit_poles": 6, "code": "MBB36",  "breakers_per_kit": 2, "breaker_poles": 3, "max_breaker_amps": 225, "footnotes": [1, 3], "page": "11-22"}
+  ],
+  "_conflicts": [
+    "MBM336 (ASU3 600 A main) carries footnote 4, whose text is 'XT4 breaker ampacity limited to 225 A' — but MBM336 holds an XT5 600 A. Footnote 5 ('Can only be used with ASU Main breaker interiors') is printed with no row marked; best reading is that 5 was meant for MBM336. Tool warns on MBM336.",
+    "Footnotes 3 and 4 have identical text ('XT4 breaker ampacity limited to 225 A').",
+    "The AQU1 (1-phase) kits MBC12, MBB12 and MBM324 are 2-pole and take XT1/XT4/XT5 breakers, but Step 5 (p.11-23) lists Tmax XT breakers as 3-pole only. Best reading: the 3-pole XT breaker listed is used; the tool lists it with a warning to confirm with ABB.",
+    "MB614 is printed '200 (2x 100)', 4 poles: read as two 2-pole THQB/THHQB breakers up to 100 A each.",
+    "Kits print a single 'Amperage'; the tool treats it as the largest breaker trip the kit accepts (smaller trips of the same frame are allowed).",
+    "The only XT4 Ekip Dip LSI breakers listed are 250 A (p.11-23), above the 225 A XT4 kits. Every XT4 is a 250 A frame, so the tool offers them in XT4 kits with a warning to set the long-time pickup to the kit limit. XT5 600 A frames are NOT offered in the 400 A XT5 kits.",
+    "Footnote 2 (MBA16, MBB36 at 400 A): the total of the two breakers must not exceed 400 A (enforced as an error) and each breaker ≤ 225 A."
+  ]
+}

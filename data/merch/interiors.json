@@ -1,0 +1,75 @@
+{
+  "_schema": {
+    "doc": "ReliaGear merchandised, unassembled lighting panels. Step 1 interiors (BuyLog 10/2026, p.11-20) and the TGL20 ground-lug quantity table (p.11-20). Nomenclature p.11-26.",
+    "families": "AQU1 = 240 V AC 1-phase (RQ branch breakers); AQU3 = 208Y/120 V AC 3-phase (RQ); AEU3 = 480Y/277 V AC 3-phase 18 kAIC (RE); ASU3 = 480Y/277 V AC 3-phase 65 kAIC (RS).",
+    "fields": {
+      "code": "ABB ordering code (footnote marks stripped)",
+      "family": "AQU1|AQU3|AEU3|ASU3",
+      "bus_amps": "max bus rating: 225 (printed '100-225'), 400, 600",
+      "circuits": "30|42",
+      "box_height": "box/front height in inches",
+      "tgl2_bars": "No. of TGL2 ground bars required (null = '-' : ASU factory-installs ground bars)",
+      "mains": "main types this interior supports: lug|breaker",
+      "ends": "opposite-end options this interior supports: none|subfeed|feedthru",
+      "footnotes": "BuyLog footnote numbers printed on the code"
+    }
+  },
+  "_footnotes": {
+    "1": "See table below for TGL20 ground lug quantities",
+    "2": "For isolated ground, use EGS12. When using the EGS12, 5x and 7x ground lugs (TGL20) are required for the 30 & 42 circuit panels respectively.",
+    "3": "600 A available as main lug only.",
+    "4": "ASU Interiors come factory installed with ground lugs & ground bars. Interior configurations with main lugs/feed-through lugs come factory installed. Quarter-turn front required"
+  },
+  "families": {
+    "AQU1": {"prefix": "AQU", "voltage": "240 V AC, 1-Phase", "phases": 1, "panel_type": "RQ", "kaic_note": ""},
+    "AQU3": {"prefix": "AQU", "voltage": "208Y/120 V AC, 3-Phase", "phases": 3, "panel_type": "RQ", "kaic_note": ""},
+    "AEU3": {"prefix": "AEU", "voltage": "480Y/277 V AC, 3-Phase", "phases": 3, "panel_type": "RE", "kaic_note": "18 kAIC"},
+    "ASU3": {"prefix": "ASU", "voltage": "480Y/277 V AC, 3-Phase", "phases": 3, "panel_type": "RS", "kaic_note": "65 kAIC"}
+  },
+  "interiors": [
+    {"code": "AQU1302RCXAXT1B4", "family": "AQU1", "bus_amps": 225, "circuits": 30, "box_height": 43.5, "tgl2_bars": 3, "mains": ["lug", "breaker"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [], "page": "11-20"},
+    {"code": "AQU1422RCXAXT1B4", "family": "AQU1", "bus_amps": 225, "circuits": 42, "box_height": 49.5, "tgl2_bars": 4, "mains": ["lug", "breaker"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [], "page": "11-20"},
+    {"code": "AQU1424RCXAXT1B4", "family": "AQU1", "bus_amps": 400, "circuits": 42, "box_height": 76.5, "tgl2_bars": 4, "mains": ["lug", "breaker"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [], "page": "11-20"},
+    {"code": "AQU1426RCXAXT1B4", "family": "AQU1", "bus_amps": 600, "circuits": 42, "box_height": 76.5, "tgl2_bars": 4, "mains": ["lug"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [3], "page": "11-20"},
+
+    {"code": "AQU3302RCXAXT1B4", "family": "AQU3", "bus_amps": 225, "circuits": 30, "box_height": 43.5, "tgl2_bars": 3, "mains": ["lug", "breaker"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [], "page": "11-20"},
+    {"code": "AQU3422RCXAXT1B4", "family": "AQU3", "bus_amps": 225, "circuits": 42, "box_height": 49.5, "tgl2_bars": 4, "mains": ["lug", "breaker"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [], "page": "11-20"},
+    {"code": "AQU3424RCXAXT1B4", "family": "AQU3", "bus_amps": 400, "circuits": 42, "box_height": 76.5, "tgl2_bars": 4, "mains": ["lug", "breaker"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [], "page": "11-20"},
+    {"code": "AQU3426RCXAXT1B4", "family": "AQU3", "bus_amps": 600, "circuits": 42, "box_height": 76.5, "tgl2_bars": 4, "mains": ["lug"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [3], "page": "11-20"},
+
+    {"code": "AEU3302RCXAXT1B4", "family": "AEU3", "bus_amps": 225, "circuits": 30, "box_height": 43.5, "tgl2_bars": 3, "mains": ["lug", "breaker"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [], "page": "11-20"},
+    {"code": "AEU3422RCXAXT1B4", "family": "AEU3", "bus_amps": 225, "circuits": 42, "box_height": 49.5, "tgl2_bars": 4, "mains": ["lug", "breaker"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [], "page": "11-20"},
+    {"code": "AEU3424RCXAXT1B4", "family": "AEU3", "bus_amps": 400, "circuits": 42, "box_height": 76.5, "tgl2_bars": 4, "mains": ["lug", "breaker"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [], "page": "11-20"},
+    {"code": "AEU3426RCXAXT1B4", "family": "AEU3", "bus_amps": 600, "circuits": 42, "box_height": 76.5, "tgl2_bars": 4, "mains": ["lug"], "ends": ["none", "subfeed", "feedthru"], "footnotes": [3], "page": "11-20"},
+
+    {"code": "ASU3422MCXAXT1B4", "family": "ASU3", "bus_amps": 225, "circuits": 42, "box_height": 49.5, "tgl2_bars": null, "mains": ["lug"], "ends": ["feedthru"], "footnotes": [4], "page": "11-20"},
+    {"code": "ASU3424MCXAXT1B4", "family": "ASU3", "bus_amps": 400, "circuits": 42, "box_height": 76.5, "tgl2_bars": null, "mains": ["lug"], "ends": ["feedthru"], "footnotes": [4], "page": "11-20"},
+    {"code": "ASU3426MCXAXT1B4", "family": "ASU3", "bus_amps": 600, "circuits": 42, "box_height": 76.5, "tgl2_bars": null, "mains": ["lug"], "ends": ["feedthru"], "footnotes": [4], "page": "11-20"},
+    {"code": "ASU3422DCXAXT1B4", "family": "ASU3", "bus_amps": 225, "circuits": 42, "box_height": 76.5, "tgl2_bars": null, "mains": ["breaker"], "ends": ["feedthru"], "footnotes": [4], "page": "11-20"},
+    {"code": "ASU3424DCXAXT1B4", "family": "ASU3", "bus_amps": 400, "circuits": 42, "box_height": 76.5, "tgl2_bars": null, "mains": ["breaker"], "ends": ["feedthru"], "footnotes": [4], "page": "11-20"},
+    {"code": "ASU3426DCXAXT1B5", "family": "ASU3", "bus_amps": 600, "circuits": 42, "box_height": 76.5, "tgl2_bars": null, "mains": ["breaker"], "ends": ["feedthru"], "footnotes": [4], "page": "11-20"},
+    {"code": "ASU3422DCXAXB4", "family": "ASU3", "bus_amps": 225, "circuits": 42, "box_height": 76.5, "tgl2_bars": null, "mains": ["breaker"], "ends": ["none"], "footnotes": [4], "page": "11-20"},
+    {"code": "ASU3424DCXAXB4", "family": "ASU3", "bus_amps": 400, "circuits": 42, "box_height": 76.5, "tgl2_bars": null, "mains": ["breaker"], "ends": ["none"], "footnotes": [4], "page": "11-20"},
+    {"code": "ASU3426DCXAXB5", "family": "ASU3", "bus_amps": 600, "circuits": 42, "box_height": 76.5, "tgl2_bars": null, "mains": ["breaker"], "ends": ["none"], "footnotes": [4], "page": "11-20"}
+  ],
+  "tgl20": {
+    "_doc": "TGL20 GROUND LUG QUANTITIES FOR AQU AND AEU INTERIORS (p.11-20). Key: '<main>+<end>' -> {bus_amps: qty}; null = '-' (not offered).",
+    "lug+none":        {"225": 1, "400": 1, "600": 2},
+    "lug+subfeed":     {"225": 2, "400": 2, "600": 4},
+    "lug+feedthru":    {"225": 2, "400": 2, "600": 4},
+    "breaker+none":    {"225": 1, "400": 1, "600": null},
+    "breaker+subfeed": {"225": 2, "400": 2, "600": null},
+    "breaker+feedthru":{"225": 2, "400": 2, "600": null}
+  },
+  "isolated_ground": {
+    "_doc": "Footnote 2 (p.11-20) + EGS12 definition (p.11-13). Best reading: one EGS12 per TGL2 bar (each serves 12 branch positions), and TGL20 total becomes 5 (30 ckt) / 7 (42 ckt) instead of the table quantity.",
+    "code": "EGS12",
+    "tgl20_total": {"30": 5, "42": 7}
+  },
+  "_conflicts": [
+    "Nomenclature (p.11-26) says 'T1 = Feed thru-lugs', yet every AQU/AEU interior code carries T1 while Step 6-7 (p.11-24) says to order lug kits for main lug and feed-thru. Tool: AQU/AEU need an MLA kit for the main lugs and another for feed-thru; ASU lugs come factory installed (footnote 4).",
+    "No ASU main-lug interior without feed-thru lugs is listed: the ASU M interiors (ASU342xMCXAXT1B4) always include T1 feed-thru lugs. Tool: ASU main lug requires opposite end = feed-thru, and the error names the listed interiors.",
+    "Isolated ground (footnote 2) does not say whether EGS12 replaces or adds to the TGL2 bars, nor whether the 5x/7x TGL20 is the total or extra. Tool: EGS12 qty = TGL2 qty (added), TGL20 = 5/7 total, with a warning.",
+    "Interior 'Type' column lists Main Lug, Feed-thru lug, Main Breaker, Sub-feed breaker for AQU/AEU; the TGL20 table has no row for sub-feed AND feed-thru together, so the tool allows one opposite-end option (none / sub-feed / feed-thru)."
+  ]
+}

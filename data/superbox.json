@@ -1,6 +1,6 @@
 {
   "_schema": {
-    "doc": "Step 4 SuperBox SKUs (BuyLog p.11-64) + wire-bend left/right mount rule.",
+    "doc": "Step 4 SuperBox SKUs (BuyLog p.11-81) + wire-bend left/right mount rule.",
     "sku_fields": {
       "sku": "ABB ordering code (RNSB...)",
       "amps": "panel ampacity rating (A)",
@@ -12,34 +12,43 @@
       "xspace_right": "usable X-space, right side",
       "xspace_basis": "'net' (all rows): the published left/right ARE the usable capacity. The engine uses them as-is -- MLO main charges 0 (lugs already netted out), MCB main charges only its own breaker frame X-space (Step 4 footnote 1). Informational; the engine no longer subtracts a separate MLO lug pad.",
       "offset_class": "'40in_offset' | '45in_offset' -- selects the wire_bend rule set below",
-      "rail_orientation": "XT1-rail SKU family. Always 'BF' for the merchandised SuperBox (per the Step 2 SuperBox accessories table, p.11-61). The BR variants are non-SuperBox.",
-      "page": "BuyLog page ref"
+      "rail_orientation": "XT1-rail SKU family ordered: 'BF' (Step 2 matrix p.11-78, Step 3 p.11-80). See xspace.json _conflicts for the BR offset-right reading on p.11-82.",
+      "page": "BuyLog page ref",
+      "main_requires": "optional; GF-on-main SKUs only. The main breaker must be this frame with this trip unit or higher (p.11-81 fn4); otherwise the engine refuses."
     },
     "RESOLVED_xspace_basis": "Published L/R are the usable capacity as-is (per user). MLO shows 4X less per side than the identical MCB because the lug pad is already netted out, so the engine charges 0 for an MLO main and only the breaker's own frame X-space for an MCB main.",
-    "RESOLVED_rail_orientation": "SuperBox uses the BF rail family (SR1XBF/SR2XBF/SR5XBF) per the Step 2 SuperBox accessories table (p.11-61). The BR variants on the nomenclature page (11-65/66) are generic Tmax/SB mounting, NOT SuperBox."
+    "RESOLVED_rail_orientation": "SuperBox orders the BF rail family (SR1XBF/SR2XBF/SR5XBF) as printed in the Step 2 matrix (p.11-78) and Step 3 order codes (p.11-80). The nomenclature rail table (p.11-82) gives BR for 40\"/45\" offset RIGHT; that conflict is recorded in xspace.json _conflicts and the engine warns when an XT1 group is placed on the right.",
+    "left_only_text": "p.11-81: 'Wire bending space requirements restrict XT5-XT7 mounting to the left side of the interior.' Applied to every offset class in addition to the right_in==null rows."
   },
 
   "skus": [
-    {"sku": "RNSB06L6040A", "amps": 600, "main_type": "MLO", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [60.3, 40.7, 11], "xspace_left": 12, "xspace_right": 12, "xspace_basis": "net", "offset_class": "40in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB06B6040A", "amps": 600, "main_type": "MCB", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [60.3, 40.7, 11], "xspace_left": 16, "xspace_right": 16, "xspace_basis": "net", "offset_class": "40in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB06L6040R", "amps": 600, "main_type": "MLO", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [61, 43.5, 16.7], "xspace_left": 12, "xspace_right": 12, "xspace_basis": "net", "offset_class": "40in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB06B6040R", "amps": 600, "main_type": "MCB", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [61, 43.5, 16.7], "xspace_left": 16, "xspace_right": 16, "xspace_basis": "net", "offset_class": "40in_offset", "rail_orientation": "BF", "page": "11-64"},
+    {"sku": "RNSB06L6040A", "amps": 600, "main_type": "MLO", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [60.3, 40.7, 11], "xspace_left": 12, "xspace_right": 12, "xspace_basis": "net", "offset_class": "40in_offset", "rail_orientation": "BF", "page": "11-81"},
+    {"sku": "RNSB06B6040A", "amps": 600, "main_type": "MCB", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [60.3, 40.7, 11], "xspace_left": 16, "xspace_right": 16, "xspace_basis": "net", "offset_class": "40in_offset", "rail_orientation": "BF", "page": "11-81"},
+    {"sku": "RNSB06L6040R", "amps": 600, "main_type": "MLO", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [61, 43.5, 16.7], "xspace_left": 12, "xspace_right": 12, "xspace_basis": "net", "offset_class": "40in_offset", "rail_orientation": "BF", "page": "11-81"},
+    {"sku": "RNSB06B6040R", "amps": 600, "main_type": "MCB", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [61, 43.5, 16.7], "xspace_left": 16, "xspace_right": 16, "xspace_basis": "net", "offset_class": "40in_offset", "rail_orientation": "BF", "page": "11-81"},
 
-    {"sku": "RNSB08L7245A", "amps": 800, "main_type": "MLO", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [72.3, 45.7, 11], "xspace_left": 20, "xspace_right": 20, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB08B7245A", "amps": 800, "main_type": "MCB", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [72.3, 45.7, 11], "xspace_left": 24, "xspace_right": 24, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB08L7245R", "amps": 800, "main_type": "MLO", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [73, 48.5, 16.7], "xspace_left": 20, "xspace_right": 20, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB08B7245R", "amps": 800, "main_type": "MCB", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [73, 48.5, 16.7], "xspace_left": 24, "xspace_right": 24, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-64"},
+    {"sku": "RNSB08L7245A", "amps": 800, "main_type": "MLO", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [72.3, 45.7, 11], "xspace_left": 20, "xspace_right": 20, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-81"},
+    {"sku": "RNSB08B7245A", "amps": 800, "main_type": "MCB", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [72.3, 45.7, 11], "xspace_left": 24, "xspace_right": 24, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-81"},
+    {"sku": "RNSB08L7245R", "amps": 800, "main_type": "MLO", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [73, 48.5, 16.7], "xspace_left": 20, "xspace_right": 20, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-81"},
+    {"sku": "RNSB08B7245R", "amps": 800, "main_type": "MCB", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [73, 48.5, 16.7], "xspace_left": 24, "xspace_right": 24, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-81"},
 
-    {"sku": "RNSB12L8445A", "amps": 1200, "main_type": "MLO", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [84.3, 45.7, 11], "xspace_left": 28, "xspace_right": 28, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB12B8445A", "amps": 1200, "main_type": "MCB", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [84.3, 45.7, 11], "xspace_left": 32, "xspace_right": 32, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB12G9645A", "amps": 1200, "main_type": "MCB-GF", "enclosure": "NEMA1", "gf_on_main": true, "dims_in": [96.3, 45.7, 11], "xspace_left": 28, "xspace_right": 28, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB12L8445R", "amps": 1200, "main_type": "MLO", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [85, 48.5, 16.7], "xspace_left": 28, "xspace_right": 28, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB12B8445R", "amps": 1200, "main_type": "MCB", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [85, 48.5, 16.7], "xspace_left": 32, "xspace_right": 32, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-64"},
-    {"sku": "RNSB12G9645R", "amps": 1200, "main_type": "MCB-GF", "enclosure": "NEMA3R", "gf_on_main": true, "dims_in": [97, 48.5, 16.7], "xspace_left": 32, "xspace_right": 32, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-64"}
+    {"sku": "RNSB12L8445A", "amps": 1200, "main_type": "MLO", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [84.3, 45.7, 11], "xspace_left": 28, "xspace_right": 28, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-81"},
+    {"sku": "RNSB12B8445A", "amps": 1200, "main_type": "MCB", "enclosure": "NEMA1", "gf_on_main": false, "dims_in": [84.3, 45.7, 11], "xspace_left": 32, "xspace_right": 32, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-81"},
+    {"sku": "RNSB12G9645A", "amps": 1200, "main_type": "MCB-GF", "enclosure": "NEMA1", "gf_on_main": true, "dims_in": [96.3, 45.7, 11], "xspace_left": 28, "xspace_right": 28, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-81", "main_requires": {"frame": "XT7", "trip_unit_min": "Ekip Touch LSIG", "note": "Ground fault on main: compatible with XT7 Ekip Touch LSIG or higher (p.11-81 fn4)."}},
+    {"sku": "RNSB12L8445R", "amps": 1200, "main_type": "MLO", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [85, 48.5, 16.7], "xspace_left": 28, "xspace_right": 28, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-81"},
+    {"sku": "RNSB12B8445R", "amps": 1200, "main_type": "MCB", "enclosure": "NEMA3R", "gf_on_main": false, "dims_in": [85, 48.5, 16.7], "xspace_left": 32, "xspace_right": 32, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-81"},
+    {"sku": "RNSB12G9645R", "amps": 1200, "main_type": "MCB-GF", "enclosure": "NEMA3R", "gf_on_main": true, "dims_in": [97, 48.5, 16.7], "xspace_left": 32, "xspace_right": 32, "xspace_basis": "net", "offset_class": "45in_offset", "rail_orientation": "BF", "page": "11-81", "main_requires": {"frame": "XT7", "trip_unit_min": "Ekip Touch LSIG", "note": "Ground fault on main: compatible with XT7 Ekip Touch LSIG or higher (p.11-81 fn4)."}}
+  ],
+
+  "left_only_frames_text": ["XT5", "XT6", "XT7"],
+
+  "_conflicts": [
+    "RNSB12G9645A (NEMA 1 GF) prints X-space 28 left / 28 right while RNSB12G9645R (NEMA 3R GF) prints 32 / 32, and both descriptions say '32X' (p.11-81). Transcribed as printed (28/28 and 32/32).",
+    "40\" offset wire-bend table (p.11-81) has no XT6 or XT7 row; the engine refuses XT6/XT7 in 600 A (40\" offset) boxes rather than invent a dimension. XT5-XT7 are left-only everywhere per the p.11-81 text."
   ],
 
   "wire_bend": {
-    "doc": "Wire-bend mount-space table (p.11-64), confirmed from clean scan. Each frame's left_in / right_in are the required wire-bend dimensions. A frame is LEFT-ONLY iff right_in is null ('—' in the BuyLog). The engine DERIVES left-only from right_in==null, so this table is the single source of truth. Only XT5/XT6/XT7 are left-only (XT4 has a 5.2\" right value in BOTH enclosures).",
+    "doc": "Wire-bend mount-space table (p.11-81), confirmed from clean scan. Each frame's left_in / right_in are the required wire-bend dimensions. A frame is LEFT-ONLY if right_in is null ('—' in the BuyLog) OR it is named in left_only_frames_text (the p.11-81 sentence restricting XT5-XT7 to the left). XT frames with no row here (XT6/XT7 in the 40\" table) are refused for that enclosure. XT4 has a 5.2\" right value in BOTH enclosures, so it may mount either side.",
     "40in_offset": {
       "applies_to": "600A boxes (40\" wide interior)",
       "frames": {

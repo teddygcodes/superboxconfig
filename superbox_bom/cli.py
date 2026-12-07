@@ -39,14 +39,17 @@ def _load_spec_file(path: Path) -> dict:
 
 
 def _parse_branch_flag(s: str) -> Breaker:
-    # frame:poles:amps:kA:qty[:lug]
+    # frame:poles:amps:kA:qty[:lug[:trip[:phase]]]  (lug "3/0-350" contains no ':')
     parts = s.split(":")
     if len(parts) < 5:
-        raise click.BadParameter(f"--branch must be frame:poles:amps:kA:qty[:lug], got {s!r}")
+        raise click.BadParameter(
+            f"--branch must be frame:poles:amps:kA:qty[:lug[:trip[:phase]]], got {s!r}")
     frame, poles, amps, kA, qty = parts[:5]
-    lug = parts[5] if len(parts) > 5 else None
+    lug = parts[5] or None if len(parts) > 5 else None
+    trip = parts[6] or None if len(parts) > 6 else None
+    phase = parts[7] or None if len(parts) > 7 else None
     return Breaker(frame=frame, poles=int(poles), amps=int(amps),
-                   int_rating=kA, qty=int(qty), load_lug=lug)
+                   int_rating=kA, qty=int(qty), load_lug=lug, trip_unit=trip, phase=phase)
 
 
 # --------------------------------------------------------------------------
@@ -105,7 +108,7 @@ def _render_human(result: dict) -> str:
 @click.option("--main-type", type=click.Choice(["MLO", "MCB", "MCB-GF"]), help="Main type.")
 @click.option("--enclosure", type=click.Choice(["NEMA1", "NEMA3R"]), help="Enclosure.")
 @click.option("--branch", "branch_flags", multiple=True,
-              help="Repeatable: frame:poles:amps:kA:qty[:lug]")
+              help="Repeatable: frame:poles:amps:kA:qty[:lug[:trip[:phase]]]")
 @click.option("--data-dir", type=click.Path(path_type=Path), default=None,
               help="Override data/ directory.")
 @click.option("--json", "as_json", is_flag=True, help="Machine-readable JSON output.")

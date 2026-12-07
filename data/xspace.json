@@ -1,16 +1,17 @@
 {
   "_schema": {
-    "doc": "X-space accounting (BuyLog Step 3, p.11-63) + accessory X-space (11-61/62 footnotes) + XT1 grouping rule + XT1 mounting-rail SKUs by orientation (11-65/66).",
+    "doc": "X-space accounting (BuyLog 10/2026 Step 3, p.11-80) + accessory X-space (11-78 fn2/fn4, 11-79 fn1/fn2) + XT1 grouping rule + XT1 mounting-rail SKUs by orientation (11-80 order codes, 11-82 nomenclature).",
     "frame_xspace": "X-spaces consumed by ONE breaker of a given frame, keyed by frame then pole-count (string). null = TODO transcribe / verify.",
     "main_lug_pad_xspace": "X-spaces per MLO lug-pad set; also added to a vertical main breaker (rule #3).",
-    "xt5_accessory_extra": "extra X-spaces when an XT5 carries electrical accessories (rule #4, 11-62 footnote).",
+    "xt5_accessory_extra": "extra X-spaces when an XT5 carries electrical accessories (rule #4; 11-78 fn2, 11-80 fn3).",
+    "coms_extra": "extra X-spaces when an XT2 or XT4 is fitted with COMs (communication modules) -- 11-80 fn1 (XT2) and fn2 (XT4).",
     "accessory_xspace": "X-spaces for plug-in accessory modules that occupy bus positions.",
     "xt1_grouping": "non-linear XT1 X-space: 1->3X, 2->5X, 5->11X; bin_order = greedy fill order to MINIMIZE total X.",
     "xt1_rails": "rail SKU per group size, by orientation family. SuperBox SKUs name their family in superbox.json (rail_orientation)."
   },
 
   "frame_xspace": {
-    "_source": "Step 3 table, p.11-63 (confirmed from clean scan).",
+    "_source": "Step 3 table, p.11-80 (confirmed from clean scan).",
     "XT2": {"3": 3},
     "XT4": {"3": 3},
     "XT5": {"3": 4},
@@ -23,23 +24,32 @@
 
   "main_lug_pad_xspace": 4,
   "xt5_accessory_extra": 1,
+  "coms_extra": {"XT2": 1, "XT4": 1},
 
   "accessory_xspace": {
     "RELT": 3,
     "RGM40": 4,
-    "SPD": 10,
-    "_note": "SPD plug-in = 10X and RGM40 meter = 4X per the p.11-62 device-page footnotes (confirmed by user). RELT 3X (p.11-61 fn4 / Step 3 table). NOTE: the Step 3 table (p.11-63) prints SPD = 6X, which is a BuyLog inconsistency; 10X governs."
+    "SPD": 9,
+    "SPD_without_mcb_disconnect": 6,
+    "_note": "SPD: the 10/2026 BuyLog prints RGPP SPD WITH MCB disconnect = 9X (p.11-79 fn1) and, in the Step 3 table, SPD = 6X '+3 with MCB disconnect' (p.11-80 fn4) -- the two pages agree on 9X with the disconnect. The engine charges 9X by default (the larger, safe figure) and 6X only when the spec says mcb_disconnect: false; see _conflicts. RGM40 meter = 4X (p.11-79 fn2). RELT 3X (p.11-78 fn4 / p.11-80 table). The previous edition's 10X SPD figure no longer appears."
   },
 
   "xt1_grouping": {
     "groups": {"1": 3, "2": 5, "5": 11},
     "bin_order": [5, 2, 1],
-    "page": "11-63"
+    "page": "11-80"
   },
 
   "xt1_rails": {
-    "doc": "Mounting rails are NOT included in the SuperBox and must be ordered as their own BOM line. The merchandised SuperBox uses the BF family (SR1XBF/SR2XBF/SR5XBF) per the Step 2 SuperBox accessories table (p.11-61). The BR variants are for non-SuperBox generic Tmax/SB mounting (nomenclature p.11-65/66) and are kept here for reference only.",
+    "doc": "Mounting rails are NOT included in the SuperBox and must be ordered as their own BOM line. The merchandised SuperBox uses the BF family (SR1XBF/SR2XBF/SR5XBF) per the Step 2 SuperBox accessories table (p.11-78) and the Step 3 order codes (p.11-80). The nomenclature rail table (p.11-82) lists BF for 40\"/45\" offset LEFT and BR for offset RIGHT; the SuperBox Step 2/3 pages list only BF. The engine orders BF and warns when an XT1 group lands on the right side (see _conflicts). BR codes kept for reference.",
     "BF": {"1": "SR1XBF", "2": "SR2XBF", "5": "SR5XBF"},
     "BR_reference_only": {"1": "SR1XBR", "2": "SR2XBR", "5": "SR5XBR"}
-  }
+  },
+
+  "_conflicts": [
+    "XT1 mounting rails: the SuperBox Step 2 matrix (p.11-78) and Step 3 order codes (p.11-80) list only SR1XBF/SR2XBF/SR5XBF. The nomenclature rail table (p.11-82; also the filler table on 11-92) has columns '40\" offset left/right' and '45\" offset left/right' -- the same names as the SuperBox enclosures on 11-81 -- giving BF for offset LEFT and BR (SR1XBR/SR2XBR/SR5XBR) for offset RIGHT. Reading: order BF as the SuperBox pages print; whenever an XT1 group is placed on the right side the engine shows a warning naming the BR alternative. Confirm with ABB.",
+    "XT6/XT7 in 40\" offset (600 A) boxes: p.11-81 says wire bending space restricts XT5-XT7 to the left side, and the 40\" offset wire-bend table lists no XT6 or XT7 row. Reading: XT5-XT7 are always left-only, and an XT6/XT7 in a 40\" offset box is refused (no printed wire-bend space).",
+    "SPD X-space (10/2026 edition): p.11-79 fn1 says an RGPP series SPD WITH MCB disconnect requires 9X; the p.11-80 Step 3 table prints SPD = 6X with fn4 '+3 (three) additional X-spaces with MCB disconnect'. The pages agree (6 + 3 = 9), but neither says whether the RGPPSP...T2 ordering codes include the MCB disconnect. Reading: charge 9X by default (conservative), 6X only when the spec sets mcb_disconnect: false. The engine always shows a warning when an SPD is in the loadout. Confirm with ABB. (The previous edition's 10X no longer appears.)",
+    "Step 3 table footnote markers (p.11-80) are misnumbered: the table marks XT2 with superscript 2 and XT4/XT5 with superscript 3, but the footnote TEXT reads 1 = 'XT2 with COMs +1X', 2 = 'XT4 with COMs +1X', 3 = 'XT5 with electrical accessories +1X'. The footnote text names the frames explicitly, so the engine follows the text: XT2 + COMs +1X, XT4 + COMs +1X, XT5 + electrical accessories +1X."
+  ]
 }

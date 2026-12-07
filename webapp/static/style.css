@@ -218,3 +218,35 @@ table.bom td.pg { color: var(--muted); width: 60px; }
   .card::before { display: none; }
   .sheet { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---- links back to the launcher (all configurator pages) ---- */
+a.logo-link { text-decoration: none; color: inherit; }
+a.logo-link:hover .app { color: var(--brand); }
+.home-link { font-size: 12px; color: var(--brand); text-decoration: none; white-space: nowrap; }
+.home-link:hover { text-decoration: underline; }
+
+/* ---- launcher (front page) ---- */
+.launcher-intro { max-width: 1180px; margin: 26px auto 0; padding: 0 20px; }
+.launcher-intro h1 { font-size: 22px; margin: 0 0 6px; }
+.launcher-intro p { margin: 0; color: var(--muted); }
+.launcher-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px;
+}
+a.launch-card {
+  display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit;
+  margin-bottom: 0; transition: border-color .15s, box-shadow .15s;
+}
+a.launch-card:hover { border-color: var(--brand); box-shadow: 0 2px 10px rgba(29, 63, 143, .12); }
+.launch-card h2 { margin: 4px 0 0; font-size: 18px; color: var(--brand); }
+.launch-card .lc-sub { font-weight: 700; font-size: 13px; }
+.launch-card .lc-desc { color: #444; font-size: 13px; line-height: 1.45; flex: 1; }
+.launch-card .lc-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+.launch-card .lc-go { font-weight: 700; font-size: 13px; color: var(--brand); }
+.launcher-foot { color: var(--muted); font-size: 12px; margin-top: 22px; }
+
+@media (max-width: 640px) {
+  .launcher-page header.topbar { flex-wrap: wrap; padding: 10px 12px; }
+  .launcher-page main, .launcher-intro { padding-left: 12px; padding-right: 12px; }
+  .launcher-grid { grid-template-columns: 1fr; }
+  .launcher-page .card { padding: 18px 16px; }
+}

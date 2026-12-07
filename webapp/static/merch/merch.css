@@ -1,0 +1,67 @@
+/* Merchandised configurator: additions on top of style.css. Everything is scoped to
+   body.merch-page (or uses new class names) so the SuperBox page is unaffected. */
+
+.merch-page .resolved input[readonly] { background: #f6f7f8; font-family: Consolas, monospace; font-weight: 600; }
+.mnote { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+.mnote.info { color: #1d3f8f; background: #eef2fa; border: 1px solid #d3ddf0; border-radius: 3px; padding: 8px 10px; }
+.mnote:empty { display: none; }
+.check-row { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.check.disabled { color: var(--muted); }
+
+/* poles used / circuits */
+.poles-counter { display: inline-block; font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 14px;
+                 background: #eaf6ef; color: #0a6b2e; border: 1px solid #cbe7d6; margin-bottom: 12px; }
+.poles-counter.over { background: #fdeceb; color: #9a1b13; border-color: #f3c9c6; }
+
+/* horizontal scroll inside the table, never the page */
+.table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.merch-page table.feeders { min-width: 640px; }
+.merch-page table.bom { min-width: 680px; }
+
+/* BOM */
+.bom-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.bom-head h2 { margin: 4px 0 0; }
+.bom-head .btn-row { margin-top: 0; }
+.merch-page table.bom td { vertical-align: top; }
+.merch-page table.bom tr.bom-group-row td { background: #f3f5f9; padding: 6px 8px; }
+.merch-page table.bom td.notes { font-size: 12px; min-width: 220px; }
+.bom-note { margin: 0 0 4px; color: #555; line-height: 1.4; }
+.bom-note.warn { color: #8a5a00; background: #fff6e6; border-left: 3px solid var(--amber); padding: 3px 7px; }
+.badge-derived { display: inline-block; font-size: 10px; font-weight: 700; color: #1d3f8f; background: #eef2fa;
+                 border: 1px solid #d3ddf0; border-radius: 9px; padding: 1px 7px; margin-left: 6px;
+                 font-family: Arial, sans-serif; white-space: nowrap; vertical-align: 1px; }
+.banner ul { margin: 6px 0 0; padding-left: 20px; font-weight: 400; }
+.banner li { margin: 3px 0; }
+.banner.warnlist { background: #fff6e6; border: 1px solid #f3dcab; color: #8a5a00; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 22px; margin: 4px 0 18px; }
+.copied { font-size: 12px; color: var(--green); align-self: center; }
+
+.merch-page table.bom .bom-note { font-size: 12px; margin-top: 4px; }
+.merch-page .validation { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.merch-page .vbox .kv { gap: 14px; }
+.merch-page .vbox .kv span:first-child { flex: none; }
+.merch-page .vbox .kv span:last-child { text-align: right; }
+.warn-note { color: #8a5a00; background: #fff6e6; border: 1px solid #f3dcab; border-radius: 3px; padding: 6px 10px; }
+
+/* phone width: stack the form, let the tab bar scroll, keep the page itself from scrolling sideways */
+@media (max-width: 760px) {
+  .merch-page .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .merch-page header.topbar { flex-wrap: wrap; padding: 10px 12px; gap: 8px 12px; }
+  .merch-page .logo .sep { display: none; }
+  .merch-page .home-link { order: 3; }
+  .merch-page nav.tabs { justify-content: flex-start; gap: 14px; overflow-x: auto; padding: 0 12px; white-space: nowrap; }
+  .merch-page main { padding: 0 10px 40px; margin-top: 14px; }
+  .merch-page .card { padding: 18px 14px; }
+  .merch-page .grid { grid-template-columns: 1fr; }
+}
+
+/* print = the Drawing tab, same as SuperBox (rules in style.css); force it visible from any tab */
+@media print {
+  .merch-page .tabpane[data-pane="drawing"] { display: block !important; }
+  .merch-page .home-link { display: none !important; }
+}
+@media (max-width: 760px) {
+  .merch-page .sheet { grid-template-columns: 1fr; }
+}

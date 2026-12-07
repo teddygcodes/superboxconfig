@@ -1,0 +1,66 @@
+{
+  "_schema": {
+    "doc": "Step 5: main and sub-feed circuit breakers (BuyLog 10/2026, p.11-23). THQB/THHQB and TEY/TEYF main breakers come from the Step 8 branch tables (branch.json).",
+    "fields": {
+      "frame": "XT1|XT4|XT5|A2",
+      "kaic_240": "240 V kAIC column", "kaic_480": "480 V kAIC column (null for A2: 240 V only)",
+      "trip_unit": "TMF|TMA|Ekip Dip LSI (A2: thermal-magnetic)",
+      "amps": "rated current",
+      "poles": "poles",
+      "wire_range": "Wire Range (Cu/Al)", "cables_per_lug": "Cables per lug"
+    }
+  },
+  "_footnotes": {
+    "xt_1": "Breakers do not include lugs. They are supplied standard with front terminals and no lugs installed."
+  },
+  "xt": [
+    {"frame": "XT1", "kaic_240": 50,  "kaic_480": 25, "desc": "XT1N 125 TMF 60A 3P",  "trip_unit": "TMF", "amps": 60,  "poles": 3, "wire_range": "Cu Al 1x10-2/0 AWG", "cables_per_lug": 1, "code": "XT1NU3060AFF000XXX", "page": "11-23"},
+    {"frame": "XT1", "kaic_240": 50,  "kaic_480": 25, "desc": "XT1N 125 TMF 100A 3P", "trip_unit": "TMF", "amps": 100, "poles": 3, "wire_range": "Cu Al 1x10-2/0 AWG", "cables_per_lug": 1, "code": "XT1NU3100AFF000XXX", "page": "11-23"},
+    {"frame": "XT1", "kaic_240": 50,  "kaic_480": 25, "desc": "XT1N 125 TMF 125A 3P", "trip_unit": "TMF", "amps": 125, "poles": 3, "wire_range": "Cu Al 1x10-2/0 AWG", "cables_per_lug": 1, "code": "XT1NU3125AFF000XXX", "page": "11-23"},
+    {"frame": "XT1", "kaic_240": 100, "kaic_480": 65, "desc": "XT1H 125 TMF 30A 3P",  "trip_unit": "TMF", "amps": 30,  "poles": 3, "wire_range": "Cu Al 1x10-2/0 AWG", "cables_per_lug": 1, "code": "XT1HU3030AFF000XXX", "page": "11-23"},
+    {"frame": "XT1", "kaic_240": 100, "kaic_480": 65, "desc": "XT1H 125 TMF 100A 3P", "trip_unit": "TMF", "amps": 100, "poles": 3, "wire_range": "Cu Al 1x10-2/0 AWG", "cables_per_lug": 1, "code": "XT1HU3100AFF000XXX", "page": "11-23"},
+    {"frame": "XT1", "kaic_240": 100, "kaic_480": 65, "desc": "XT1H 125 TMF 125A 3P", "trip_unit": "TMF", "amps": 125, "poles": 3, "wire_range": "Cu Al 1x10-2/0 AWG", "cables_per_lug": 1, "code": "XT1HU3125AFF000XXX", "page": "11-23"},
+    {"frame": "XT1", "kaic_240": 65,  "kaic_480": 35, "desc": "XT1S 125 TMF 100A 3P", "trip_unit": "TMF", "amps": 100, "poles": 3, "wire_range": "Cu Al 1x10-2/0 AWG", "cables_per_lug": 1, "code": "XT1SU3100AFF000XXX", "page": "11-23"},
+
+    {"frame": "XT4", "kaic_240": 65,  "kaic_480": 25, "desc": "XT4N 250 TMF 150A 3P", "trip_unit": "TMF", "amps": 150, "poles": 3, "wire_range": "Cu Al 1x4 AWG-300 kcmil", "cables_per_lug": 1, "code": "XT4NU3150AFF000XXX", "page": "11-23"},
+    {"frame": "XT4", "kaic_240": 65,  "kaic_480": 25, "desc": "XT4N 250 TMF 200A 3P", "trip_unit": "TMF", "amps": 200, "poles": 3, "wire_range": "Cu Al 1x4 AWG-300 kcmil", "cables_per_lug": 1, "code": "XT4NU3200AFF000XXX", "page": "11-23"},
+    {"frame": "XT4", "kaic_240": 65,  "kaic_480": 25, "desc": "XT4N 250 TMF 225A 3P", "trip_unit": "TMF", "amps": 225, "poles": 3, "wire_range": "Cu Al 1x4 AWG-300 kcmil", "cables_per_lug": 1, "code": "XT4NU3225AFF000XXX", "page": "11-23"},
+    {"frame": "XT4", "kaic_240": 150, "kaic_480": 65, "desc": "XT4H 250 TMF 175A 3P", "trip_unit": "TMF", "amps": 175, "poles": 3, "wire_range": "Cu Al 1x4 AWG-300 kcmil", "cables_per_lug": 1, "code": "XT4HU3175AFF000XXX", "page": "11-23"},
+    {"frame": "XT4", "kaic_240": 150, "kaic_480": 65, "desc": "XT4H 250 TMF 200A 3P", "trip_unit": "TMF", "amps": 200, "poles": 3, "wire_range": "Cu Al 1x4 AWG-300 kcmil", "cables_per_lug": 1, "code": "XT4HU3200AFF000XXX", "page": "11-23"},
+    {"frame": "XT4", "kaic_240": 150, "kaic_480": 65, "desc": "XT4H 250 TMF 225A 3P", "trip_unit": "TMF", "amps": 225, "poles": 3, "wire_range": "Cu Al 1x4 AWG-300 kcmil", "cables_per_lug": 1, "code": "XT4HU3225AFF000XXX", "page": "11-23"},
+    {"frame": "XT4", "kaic_240": 65,  "kaic_480": 25, "desc": "XT4N 250 TMA 225A 3P", "trip_unit": "TMA", "amps": 225, "poles": 3, "wire_range": "Cu Al 1x4 AWG-300 kcmil", "cables_per_lug": 1, "code": "XT4NU3225BFF000XXX", "page": "11-23"},
+    {"frame": "XT4", "kaic_240": 65,  "kaic_480": 25, "desc": "XT4N 250 EKIP DIP LSI 250A 3P", "trip_unit": "Ekip Dip LSI", "amps": 250, "poles": 3, "wire_range": "Cu Al 1x4 AWG-300 kcmil", "cables_per_lug": 1, "code": "XT4NU32501FF000XXX", "page": "11-23"},
+    {"frame": "XT4", "kaic_240": 150, "kaic_480": 65, "desc": "XT4H 250 EKIP DIP LSI 250A 3P", "trip_unit": "Ekip Dip LSI", "amps": 250, "poles": 3, "wire_range": "Cu Al 1x4 AWG-300 kcmil", "cables_per_lug": 1, "code": "XT4HU32501FF000XXX", "page": "11-23"},
+
+    {"frame": "XT5", "kaic_240": 65,  "kaic_480": 35, "desc": "XT5N 400 TMA 300A 3P", "trip_unit": "TMA", "amps": 300, "poles": 3, "wire_range": "Cu Al 2x2/0 AWG-500 kcmil", "cables_per_lug": 2, "code": "XT5NU330ABFF000XXX", "page": "11-23"},
+    {"frame": "XT5", "kaic_240": 65,  "kaic_480": 35, "desc": "XT5N 400 TMA 400A 3P", "trip_unit": "TMA", "amps": 400, "poles": 3, "wire_range": "Cu Al 2x2/0 AWG-500 kcmil", "cables_per_lug": 2, "code": "XT5NU340ABFF000XXX", "page": "11-23"},
+    {"frame": "XT5", "kaic_240": 150, "kaic_480": 65, "desc": "XT5H 400 TMA 400A 3P", "trip_unit": "TMA", "amps": 400, "poles": 3, "wire_range": "Cu Al 2x2/0 AWG-500 kcmil", "cables_per_lug": 2, "code": "XT5HU340ABFF000XXX", "page": "11-23"},
+    {"frame": "XT5", "kaic_240": 65,  "kaic_480": 35, "desc": "XT5N 400 EKIP DIP LSI 400A 3P", "trip_unit": "Ekip Dip LSI", "amps": 400, "poles": 3, "wire_range": "Cu Al 2x2/0 AWG-500 kcmil", "cables_per_lug": 2, "code": "XT5NU340AFFF000XXX", "page": "11-23"},
+    {"frame": "XT5", "kaic_240": 150, "kaic_480": 65, "desc": "XT5H 400 EKIP DIP LSI 400A 3P", "trip_unit": "Ekip Dip LSI", "amps": 400, "poles": 3, "wire_range": "Cu Al 2x2/0 AWG-500 kcmil", "cables_per_lug": 2, "code": "XT5HU340AFFF000XXX", "page": "11-23"},
+    {"frame": "XT5", "kaic_240": 65,  "kaic_480": 35, "desc": "XT5N 600 TMA 600A 3P", "trip_unit": "TMA", "amps": 600, "poles": 3, "wire_range": "Cu Al 2x2/0 AWG-500 kcmil", "cables_per_lug": 2, "code": "XT5NU360BBFF000XXX", "page": "11-23"},
+    {"frame": "XT5", "kaic_240": 150, "kaic_480": 65, "desc": "XT5H 600 TMA 600A 3P", "trip_unit": "TMA", "amps": 600, "poles": 3, "wire_range": "Cu Al 2x2/0 AWG-500 kcmil", "cables_per_lug": 2, "code": "XT5HU360BBFF000XXX", "page": "11-23"},
+    {"frame": "XT5", "kaic_240": 65,  "kaic_480": 35, "desc": "XT5N 600 EKIP DIP LSI 600A 3P", "trip_unit": "Ekip Dip LSI", "amps": 600, "poles": 3, "wire_range": "Cu Al 2x2/0 AWG-500 kcmil", "cables_per_lug": 2, "code": "XT5NU360BFFF000XXX", "page": "11-23"},
+    {"frame": "XT5", "kaic_240": 150, "kaic_480": 65, "desc": "XT5H 600 EKIP DIP LSI 600A 3P", "trip_unit": "Ekip Dip LSI", "amps": 600, "poles": 3, "wire_range": "Cu Al 2x2/0 AWG-500 kcmil", "cables_per_lug": 2, "code": "XT5HU360BFFF000XXX", "page": "11-23"}
+  ],
+  "xt_terminal_lugs": [
+    {"frame": "XT1", "kit_type": "Mechanical lug", "cable": "Cu/Al", "cables_wire": "1x10-2/0 AWG",      "wire_sizes": "10, 8, 6, 4, 3, 2, 1, 1/0, 2/0, 3/0, 4/0 250, 300, 350, 400, 500", "code": "KXT1CUAL1-3PC",     "page": "11-23"},
+    {"frame": "XT4", "kit_type": "Mechanical lug", "cable": "Cu/Al", "cables_wire": "1x4 AWG-300 kcmil",  "wire_sizes": "4, 3, 2, 1, 1/0, 2/0, 3/0, 4/0 250, 300",                       "code": "KXT4CUAL2-3PC",     "page": "11-23"},
+    {"frame": "XT5", "kit_type": "Mechanical lug", "cable": "Cu/Al", "cables_wire": "2x2/0 AWG-500 kcmil", "wire_sizes": "2/0, 3/0, 4/0 250, 300, 350, 400, 500",                         "code": "KXT5CUAL2X500K-3PC", "page": "11-23"}
+  ],
+  "a2": {
+    "_doc": "MAIN OR SUB-FEED BREAKERS FOR USE WITH RQ PANELS (208Y/120 V AC 3-PHASE OR 240 V AC 1-PHASE), p.11-23. 2-pole: 10 kAIC / 22 kAIC; 3-pole: 10 kAIC / 25 kAIC.",
+    "rows": [
+      {"amps": 125, "p2_10": "A2A125TL-2", "p2_22": "A2N125TL-2", "p3_10": "A2A125TT", "p3_25": "A2N125TT"},
+      {"amps": 150, "p2_10": "A2A150TL-2", "p2_22": "A2N150TL-2", "p3_10": "A2A150TT", "p3_25": "A2N150TT"},
+      {"amps": 175, "p2_10": "A2A175TL-2", "p2_22": "A2N175TL-2", "p3_10": "A2A175TT", "p3_25": "A2N175TT"},
+      {"amps": 200, "p2_10": "A2A200TL-2", "p2_22": "A2N200TL-2", "p3_10": "A2A200TT", "p3_25": "A2N200TT"},
+      {"amps": 225, "p2_10": "A2A225TL-2", "p2_22": "A2N225TL-2", "p3_10": "A2A225TT", "p3_25": "A2N225TT"}
+    ],
+    "page": "11-23"
+  },
+  "_conflicts": [
+    "The terminal-lug table note reads 'Page 11-16 of the BuyLog', but 11-16 in this edition is Branch circuit monitoring. Ignored.",
+    "XT1 lug wire-size list prints sizes up to 500 kcmil although its range is 1x10-2/0 AWG; transcribed as printed, not used by the engine.",
+    "The lug table header says 'Select terminal lugs for main breaker'. Since XT breakers ship with no lugs (footnote 1), the tool adds one lug kit per XT breaker (main and sub-feed) — the cable connection side — with a note."
+  ]
+}

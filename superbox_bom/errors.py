@@ -37,3 +37,18 @@ class FactoryAssemblyRequired(SuperBoxError):
 
 class CatalogError(SuperBoxError):
     """A data file is missing, malformed, or references a TODO/unfilled cell."""
+
+
+class InvalidConfiguration(SuperBoxError):
+    """The request breaks a printed BuyLog compatibility footnote.
+
+    Unlike FactoryAssemblyRequired this is not an envelope problem: the user
+    must change a selection (e.g. a GF-on-main SuperBox needs an XT7 Ekip
+    Touch LSIG main, p.11-81 fn4; a RELT kit needs an XT7 with Ekip Touch or
+    above, p.11-78 fn4). assemble_bom returns it as status 'error'.
+    """
+
+    def __init__(self, reason: str, *, detail: dict | None = None) -> None:
+        self.reason = reason
+        self.detail = detail or {}
+        super().__init__(reason)
